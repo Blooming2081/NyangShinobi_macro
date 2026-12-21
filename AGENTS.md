@@ -25,7 +25,7 @@
 - Windows x64, C# / WPF / .NET LTS / OpenCvSharp / ADB.
 - `IVisionEngine`, `IScreenCapture`, `IInputController`는 작게 정의하고 UI에 OpenCV `Mat`을 노출하지 않는다.
 - 성능이 확인되기 전 C++ DLL, 자체 ADB 5037 클라이언트, H.264 스트리밍, minitouch 등을 추가하지 않는다.
-- 이미지 원본 파일의 이름과 바이너리를 변경하지 않는다. 기준 해상도 480x1320 좌표는 정규화해서 적용한다.
+- 이미지 원본 픽셀과 바이너리는 변경하지 않는다. 사용자 요청에 따른 한글 파일명·기능별 경로 정리는 `data/asset_path_map.v0.1.json`의 전후 SHA-256과 `docs/IMAGE_ASSET_MAPPING.md`를 기준으로 유지한다. 미확인 파일은 임의로 명명하지 않는다. 기준 해상도 480x1320 좌표는 정규화해서 적용한다.
 - 화면 상태는 `Detected / Uncertain / NotFound`, 입력 반영은 `Verified / Pending / NeedsUserAction` 등 명시적인 타입으로 구분한다.
 - 시간/좌표/일치율을 여기저기 하드코딩하지 않고 별도 설정/프로필로 관리한다.
 

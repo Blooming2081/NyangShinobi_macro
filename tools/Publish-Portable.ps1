@@ -192,11 +192,11 @@ try {
         'hostfxr.dll', 'hostpolicy.dll', 'coreclr.dll', 'System.Private.CoreLib.dll',
         'PresentationFramework.dll', 'PresentationCore.dll', 'WindowsBase.dll', 'OpenCvSharp.dll',
         'OpenCvSharpExtern.dll', 'opencv_videoio_ffmpeg500_64.dll',
-        'data/settings.default.v0.1.json', 'data/asset_manifest.v0.1.json', 'data/screen_catalog.v0.1.json')
+        'data/settings.default.v0.1.json', 'data/asset_manifest.v0.1.json', 'data/screen_catalog.v0.1.json', 'data/asset_path_map.v0.1.json')
     foreach ($relative in $required) {
         if (-not (Test-Path -LiteralPath (Join-Path $publishFolder $relative) -PathType Leaf)) { throw "Missing published file: $relative" }
     }
-    foreach ($relative in @('data/settings.default.v0.1.json', 'data/asset_manifest.v0.1.json', 'data/screen_catalog.v0.1.json')) {
+    foreach ($relative in @('data/settings.default.v0.1.json', 'data/asset_manifest.v0.1.json', 'data/screen_catalog.v0.1.json', 'data/asset_path_map.v0.1.json')) {
         if ((Get-FileHash -LiteralPath (Join-Path $repoRoot $relative)).Hash -ne (Get-FileHash -LiteralPath (Join-Path $publishFolder $relative)).Hash) {
             throw "Published JSON mismatch: $relative"
         }

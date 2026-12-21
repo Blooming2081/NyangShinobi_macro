@@ -31,9 +31,8 @@ public static class PortableValidation
         await services.GetRequiredService<ISettingsStore>().LoadAsync(cancellationToken).ConfigureAwait(false);
         var diagnostics = services.GetRequiredService<CaptureDiagnostics>();
         var assets = await diagnostics.GetAssetsAsync(cancellationToken).ConfigureAwait(false);
-        const string templateId = "assets/images_nav/mission.png";
-        var asset = assets.Single(item => item.TemplateId == templateId);
-        var png = await File.ReadAllBytesAsync(Path.Combine(root, templateId), cancellationToken).ConfigureAwait(false);
+        var asset = assets.First();
+        var png = await File.ReadAllBytesAsync(Path.Combine(root, asset.AssetPath), cancellationToken).ConfigureAwait(false);
         var template = await services.GetRequiredService<IImageFrameDecoder>()
             .DecodePngAsync(png, 1, DateTimeOffset.UtcNow, cancellationToken).ConfigureAwait(false);
         var options = services.GetRequiredService<VisionOptions>();

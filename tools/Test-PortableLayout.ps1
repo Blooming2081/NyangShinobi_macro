@@ -22,6 +22,13 @@ $manifest = Get-Content -LiteralPath (Join-Path $packageFolder 'install-manifest
 if ($metadata.SchemaVersion -ne 2 -or $manifest.SchemaVersion -ne 2 -or
     'app/NyangShinobi.App.exe' -notin $manifest.Files.Path -or
     '냥냥시노비 실행.cmd' -notin $manifest.Files.Path -or '사용 설명서.txt' -notin $manifest.Files.Path) { throw 'Invalid v2 portable manifest.' }
+$inventory = Get-Content -LiteralPath (Join-Path $packageFolder 'data/asset_manifest.v0.1.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+$active = @($inventory.assets | Where-Object { $_.matchingTemplate })
+$expectedPaths = @($inventory.assets | Where-Object { $_.included } | ForEach-Object { $_.path })
+$actualPaths = @(Get-ChildItem -LiteralPath (Join-Path $packageFolder 'assets') -File -Recurse -Filter '*.png' |
+    ForEach-Object { $_.FullName.Substring($packageFolder.Length + 1).Replace('\','/') })
+if ($active.Count -eq 0 -or (Compare-Object $expectedPaths $actualPaths -CaseSensitive)) { throw 'Unexpected portable image inventory.' }
+if (Get-ChildItem -LiteralPath $packageFolder -Recurse -File -Filter '*.zip') { throw 'Unexpected nested archive.' }
 $reportPath = [IO.Path]::GetFullPath($Report)
 if ($reportPath.StartsWith($portableRoot + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) { throw 'Verification report must stay outside the managed package.' }
 $result = [ordered]@{ PortableRoot = $portableRoot; Schema = 2; RootEntries = 3; RelativeLauncher = $true; WpfGuiVerified = $false }
@@ -131,11 +138,31 @@ try {
         $texts = $window.FindAll([Windows.Automation.TreeScope]::Descendants,
             (New-Object Windows.Automation.PropertyCondition([Windows.Automation.AutomationElement]::ControlTypeProperty, [Windows.Automation.ControlType]::Text)))
         foreach ($element in $texts) {
-            if ($element.Current.Name -match '(^|\D)79(\D|$)') { $statusText = $element.Current.Name; break }
+            if ($element.Current.Name -like "템플릿 $($active.Count)개*") { $statusText = $element.Current.Name; break }
         }
         if ($null -eq $statusText) { Start-Sleep -Milliseconds 100 }
     }
-    if ($null -eq $statusText) { throw 'Published diagnostic UI did not load 79 asset templates.' }
+    if ($null -eq $statusText) { throw 'Published diagnostic UI did not load expected asset templates.' }
+    $expansion = $assetSelector.GetCurrentPattern([Windows.Automation.ExpandCollapsePattern]::Pattern)
+    $expansion.Expand()
+    $timer.Restart()
+    $koreanAsset = $null
+    while ($timer.Elapsed.TotalSeconds -lt 10 -and $null -eq $koreanAsset) {
+        $items = $assetSelector.FindAll([Windows.Automation.TreeScope]::Descendants,
+            (New-Object Windows.Automation.PropertyCondition([Windows.Automation.AutomationElement]::ControlTypeProperty, [Windows.Automation.ControlType]::ListItem)))
+        foreach ($item in $items) {
+            # WPF item peers use the record's ToString; the rendered text uses DisplayMemberPath.
+            $label = $item.FindFirst([Windows.Automation.TreeScope]::Descendants,
+                (New-Object Windows.Automation.PropertyCondition([Windows.Automation.AutomationElement]::NameProperty, $active[0].displayName)))
+            if ($null -ne $label) { $koreanAsset = $item; $koreanName = $label.Current.Name; break }
+        }
+        if ($null -eq $koreanAsset) { Start-Sleep -Milliseconds 50 }
+    }
+    if ($null -eq $koreanAsset) { throw 'Korean asset display name was not found in the diagnostic selector.' }
+    $scrollPattern = $null
+    if ($koreanAsset.TryGetCurrentPattern([Windows.Automation.ScrollItemPattern]::Pattern, [ref]$scrollPattern)) { $scrollPattern.ScrollIntoView() }
+    $koreanAsset.GetCurrentPattern([Windows.Automation.SelectionItemPattern]::Pattern).Select()
+    $expansion.Collapse()
     $devices = Find-Id 'DiagnosticDeviceSelector'
     $selected = $devices.GetCurrentPattern([Windows.Automation.SelectionPattern]::Pattern).Current.GetSelection()
     if ($selected.Count -ne 0) { throw 'A diagnostic device was unexpectedly selected.' }
@@ -149,7 +176,8 @@ try {
     }
     $result.WpfGuiVerified = $true
     $result.WpfWindow = $window.Current.Name; $result.DiagnosticsTab = $true
-    $result.AssetTemplates = 79; $result.DeviceSelected = $false; $result.LocalNativeModules = $true; $result.BundledAdbPath = $adbPath
+    $result.AssetTemplates = $active.Count; $result.DeviceSelected = $false; $result.LocalNativeModules = $true; $result.BundledAdbPath = $adbPath
+    $result.KoreanAssetNames = $true; $result.ExampleAssetName = $koreanName
     $result | ConvertTo-Json | Set-Content -LiteralPath $reportPath -Encoding UTF8
     $result | ConvertTo-Json
 }

@@ -19,7 +19,7 @@ NyangShinobi-v<버전>-win-x64/
 ├── 사용 설명서.txt
 └── app/
     ├── NyangShinobi.App.exe, adb.exe, *.dll, *.json
-    ├── assets/                # 원본 79개 포함 에셋
+    ├── assets/                # 등록 이미지
     ├── data/                  # 기본 설정·명세
     ├── docs/PORTABLE_README.md
     ├── licenses/              # ADB 원본 고지·출처
@@ -34,7 +34,7 @@ NyangShinobi-v<버전>-win-x64/
 - `NyangShinobi.App.exe`, 앱/프로젝트 DLL, `.deps.json`, `.runtimeconfig.json`.
 - .NET 10 Windows x64의 `hostfxr.dll`, `hostpolicy.dll`, `coreclr.dll`, 프레임워크/WPF DLL 등 자체 포함 런타임.
 - OpenCvSharp5 5.0.0.20261109의 관리 DLL, `OpenCvSharpExtern.dll`, `opencv_videoio_ffmpeg500_64.dll`.
-- `assets/`의 원본 이미지와 `data/`의 기본 설정·manifest·화면 카탈로그.
+- `assets/`의 기능별 한글 이미지 (매칭·후보·전체 화면 참조)와 `data/`의 기본 설정·manifest·화면 카탈로그·전후 경로 매핑. [전체 한글 이미지 구조와 매핑](https://github.com/Blooming2081/NyangShinobi_macro/blob/HEAD/docs/IMAGE_ASSET_MAPPING.md)을 참고하세요.
 - 공식 Android Platform-Tools 37.0.1의 `adb.exe`, `AdbWinApi.dll`, `AdbWinUsbApi.dll`. Google의 Windows ADB는 x86 바이너리로 Windows x64의 WOW64에서 실행되며, WPF/OpenCV 본체는 x64입니다.
 - `licenses/android-platform-tools/`의 원본 NOTICE, source.properties 및 배포 출처·SHA-256 메타데이터.
 - 이 안내의 사본 `docs/PORTABLE_README.md`.
@@ -74,7 +74,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools/Publish-Portable.ps1 -
 1. 전체 solution restore → Release build → 전체 test. 실패하면 게시/압축을 중단합니다.
 2. `PortableWinX64.pubxml`로 `win-x64`, `.NET 10`, `SelfContained=true` 게시.
 3. SHA-256으로 검증한 ADB 추가, 필수 실행/WPF/OpenCV/ADB 파일, 기본 JSON 동일성, 포함 에셋 SHA-256 및 native import 검사.
-4. 게시 EXE를 `--verify-portable`로 실행해 로컬 .NET 런타임 사용, 79개 템플릿, 기본 설정, PNG 디코딩과 합성 프레임 ROI 매칭 검사. 동봉 `adb version`도 오프라인 실행합니다. ADB 서버·실제 장치·게임·사용자 설정은 사용하지 않습니다.
+4. 게시 EXE를 `--verify-portable`로 실행해 로컬 .NET 런타임 사용, manifest의 활성 템플릿, 기본 설정, PNG 디코딩과 합성 프레임 ROI 매칭 검사. 동봉 `adb version`도 오프라인 실행합니다. ADB 서버·실제 장치·게임·사용자 설정은 사용하지 않습니다.
 5. ZIP 생성 → 한글·공백·`&`·괄호·`!`가 있는 다른 경로로 ZIP 복사/압축 해제 → 이동한 EXE/ADB로 같은 검사 → 최상위 세 항목/상대 진입점 검사 → ZIP SHA-256 기록.
 
 각 실행은 새 시각 폴더를 사용하며 이전 배포를 재귀 삭제하거나 덮어쓰지 않습니다. 출력은 Git에서 제외하는 다음 위치입니다.
@@ -95,7 +95,7 @@ artifacts/portable/<yyyyMMdd-HHmmss-fff>/
 
 실제 앱플레이어의 ADB 연결·캡처 시간·인식 정확도와 깨끗한 Windows VM 검증은 이 자가 검사에 포함되지 않습니다. `--verify-portable`의 높은 점수는 알려진 합성 프레임의 배포 검증 결과이며 게임 임계값을 변경하지 않습니다.
 
-실제 WPF/진단 탭은 Windows 데스크톱에서 별도로 검사합니다. 이 검사는 최상위 CMD를 실행하고 79개 에셋, 로컬 OpenCV/.NET DLL, 절대 번들 ADB 경로와 장치 미선택 상태를 확인한 후 자신이 연 창만 종료합니다. 시작 시 기존 업데이트 조회/탭 전환의 완료 상태를 제한 시간 내 확인한 후 진단 탭을 선택합니다. 장치 조회·입력은 보내지 않습니다.
+실제 WPF/진단 탭은 Windows 데스크톱에서 별도로 검사합니다. 이 검사는 최상위 CMD를 실행하고 활성 에셋 수와 표시명, 로컬 OpenCV/.NET DLL, 절대 번들 ADB 경로와 장치 미선택 상태를 확인한 후 자신이 연 창만 종료합니다. 시작 시 기존 업데이트 조회/탭 전환의 완료 상태를 제한 시간 내 확인한 후 진단 탭을 선택합니다. 장치 조회·입력은 보내지 않습니다.
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File tools/Test-PortableLayout.ps1 -PublishedFolder '<배포 최상위 폴더>' -Report '<배포 바깥의 검사 결과.json>' -VerifyGui

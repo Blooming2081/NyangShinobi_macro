@@ -82,6 +82,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
         var settings = await settingsStore.LoadAsync(cancellationToken);
         SelectedMode = settings.GetGameMode();
         settingsSummary = $"기본 검사 {settings.Capture.DefaultIdleIntervalMs}ms · 입력 후 검증 {settings.Capture.PostTapVerifyDelayMs}ms";
+        if (settings.Mission.SkillPriorities.IsEmpty) settingsSummary += " · 인법 미등록";
         initialized = true;
         status = "준비됨 · Task 02 · 골격 세션";
         Changed(nameof(SettingsSummary));

@@ -50,7 +50,7 @@
       </Grid.ColumnDefinitions>
       <Button Content="에셋 목록" Padding="10,3" Command="{Binding AssetsCommand}" />
       <ComboBox Grid.Column="1" Margin="8,0" ItemsSource="{Binding Assets}" SelectedItem="{Binding SelectedAsset}"
-                DisplayMemberPath="TemplateId" IsTextSearchEnabled="True" IsEnabled="{Binding CanEdit}"
+                DisplayMemberPath="DisplayName" IsTextSearchEnabled="True" IsEnabled="{Binding CanEdit}"
                 IsSynchronizedWithCurrentItem="False" AutomationProperties.AutomationId="DiagnosticAssetSelector" />
       <Button Grid.Column="2" Content="인식 테스트" Padding="10,3" Command="{Binding MatchCommand}" AutomationProperties.AutomationId="DiagnosticMatch" />
     </Grid>

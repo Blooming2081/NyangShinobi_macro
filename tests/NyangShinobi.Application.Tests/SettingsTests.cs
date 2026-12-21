@@ -26,6 +26,29 @@ public sealed class SettingsTests
         Assert.True(settings.Events.Enabled);
     }
 
+    [Fact]
+    public async Task RetiredSkillIdsStayEmptyAcrossReloadsAndCannotBecomeDefaults()
+    {
+        var token = TestContext.Current.CancellationToken;
+        var json = JsonNode.Parse(await File.ReadAllTextAsync(DefaultPath, token))!.AsObject();
+        Assert.True((await new JsonSettingsStore(DefaultPath).LoadAsync(token)).Mission.SkillPriorities.IsEmpty);
+        json["mission"]!["skillPriorities"]!["upper"] = new JsonArray("retired");
+        json["mission"]!["nextStage"] = true;
+        await WithUserSettings(json, async path =>
+        {
+            var original = await File.ReadAllBytesAsync(path, token);
+            for (var i = 0; i < 2; i++)
+            {
+                var settings = await new JsonSettingsStore(DefaultPath, path).LoadAsync(token);
+                Assert.True(settings.Mission.SkillPriorities.IsEmpty);
+                Assert.True(settings.Mission.NextStage);
+                Assert.Equal(new PresetNumbers(2, 1, 10), settings.Mission.AutoPresetNumbers);
+            }
+            Assert.Equal(original, await File.ReadAllBytesAsync(path, token));
+            await Assert.ThrowsAsync<InvalidDataException>(() => new JsonSettingsStore(path).LoadAsync(token));
+        });
+    }
+
     [Theory]
     [InlineData("schemaVersion")]
     [InlineData("mode")]

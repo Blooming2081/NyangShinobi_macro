@@ -1,5 +1,7 @@
 # 냥냥시노비 v0.1 — 개발·Codex 시작 안내
 
+현재 이미지 등록은 [v3 대응표](IMAGE_ASSET_MAPPING.md)를 따릅니다. Task 01·02 및 과거 배포 기록의 수량은 당시 기준입니다.
+
 기존 루트의 `START_HERE.md`와 `README_CODEX_FIRST.md`를 통합한 안내입니다. 명령과 백틱 안의 저장소 경로는 **저장소 루트 기준**이며, Markdown 링크는 이 문서의 위치를 기준으로 연결합니다.
 
 현재 **Task 01 골격 + Task 02 캡처·입력·인식 기반**이 구현되었습니다. 본체 7개 프로젝트와 테스트 4개를 유지합니다. ADB PNG 캡처, 명시적 serial 입력, OpenCvSharp ROI 매칭과 공통 프레임 정책은 API로 제공하며, UI 시작 버튼은 여전히 게임 입력 없는 골격 세션만 제어합니다. 빌드·실행 방법은 [루트 README](../README.md), 구현과 검증 내역은 [Task 01 결과](TASK01_FOUNDATION.md)와 [Task 02 결과](TASK02_CAPTURE_VISION.md)를 참조하세요. 실제 게임 진행과 실기 성능·정확도 검증은 아직 수행하지 않았습니다.

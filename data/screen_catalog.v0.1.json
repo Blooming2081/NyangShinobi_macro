@@ -1,376 +1,1210 @@
 {
   "schemaVersion": 1,
   "version": "v0.1",
-  "sourceOfTruth": "v2.0.6",
+  "sourceOfTruth": "asset_manifest.v0.1.json",
   "screenElements": [
     {
-      "path": "assets/images/image4.PNG",
-      "status": "required",
-      "mode": "mirror",
-      "screenId": "retry_entry",
-      "role": "game_button_or_title"
+      "path": "assets/홈/전체화면/홈_기본.png",
+      "status": "reference",
+      "mode": "home",
+      "screenId": "reference_home_main",
+      "role": "full_screen_reference",
+      "templateId": "reference.home.main",
+      "displayName": "홈 / 전체화면 / 홈_기본.png",
+      "matchingTemplate": false,
+      "nameVerified": true,
+      "note": "임무 배너와 선택된 홈 탭을 함께 확인한다. 친구·운세 창 뒤에도 배너가 보인다."
     },
     {
-      "path": "assets/images/image5.PNG",
-      "status": "required",
-      "mode": "mirror",
-      "screenId": "card_confirm",
-      "role": "game_button_or_title",
-      "note": "거울 카드 선택 확인. (240,794) 주변 컨텍스트만"
-    },
-    {
-      "path": "assets/images/image6.PNG",
-      "status": "required",
-      "mode": "mirror",
-      "screenId": "unverified_complete",
-      "role": "game_button_or_title",
-      "note": "실제 이미지는 임무 글자; 거울 완료 후보로 쓰였지만 확인 필요"
-    },
-    {
-      "path": "assets/images/image8.PNG",
-      "status": "required",
-      "mode": "mirror",
-      "screenId": "failed_title",
-      "role": "game_button_or_title"
-    },
-    {
-      "path": "assets/images/image9.PNG",
-      "status": "required",
-      "mode": "mirror",
-      "screenId": "failure_confirm",
-      "role": "game_button_or_title",
-      "note": "거울 실패 결과 확인. 카드 확인 버튼과 구분"
-    },
-    {
-      "path": "assets/images_nav/date_change_followup_close.png",
-      "status": "required",
-      "mode": "date_change",
-      "screenId": "daily_followup_close",
-      "role": "modal_close_button",
-      "note": "v2.0.6 날짜 변경 정상 진행 UI. 새 이벤트 팝업과 별도 인식/우선순위 처리"
-    },
-    {
-      "path": "assets/images_nav/date_changed.png",
-      "status": "required",
-      "mode": "date_change",
-      "screenId": "date_change_modal",
-      "role": "modal_title",
-      "note": "v2.0.6 날짜 변경 정상 진행 UI. 새 이벤트 팝업과 별도 인식/우선순위 처리"
-    },
-    {
-      "path": "assets/images_nav/dungeon_enter.png",
-      "status": "required",
-      "mode": "mirror",
-      "screenId": "enter_or_next_floor",
-      "role": "button"
-    },
-    {
-      "path": "assets/images_nav/extreme_preset_item.png",
-      "status": "required",
-      "mode": "mission",
-      "screenId": "extreme_preset_row",
-      "role": "button",
-      "note": "극의 프리셋 행 찾기; 통합 번호 10 우선"
-    },
-    {
-      "path": "assets/images_nav/extreme_wave20_progress50_reference.png",
+      "path": "assets/홈/버튼/임무.png",
       "status": "reference",
       "mode": "mission",
-      "screenId": "wave20_reference",
-      "role": "full_screen_reference",
-      "note": "조건부 비기 검증 fixture 후보. 기본 런타임 제외"
+      "screenId": "home_mission",
+      "role": "candidate",
+      "templateId": "assets/images_nav/mission.png",
+      "displayName": "홈 / 버튼 / 임무.png",
+      "matchingTemplate": false,
+      "nameVerified": true,
+      "note": "홈 우측 하단의 노란 임무 배너다. 관문 번호를 제외한 202×60 영역이다. 친구·운세 팝업 뒤에도 보이므로 가림 여부를 먼저 판정한다."
     },
     {
-      "path": "assets/images_nav/home_trial.png",
+      "path": "assets/홈/아이콘/홈_선택됨.png",
+      "status": "reference",
+      "mode": "home",
+      "screenId": "home_selected",
+      "role": "candidate",
+      "templateId": "reference.home.selected",
+      "displayName": "홈 / 아이콘 / 홈_선택됨.png",
+      "matchingTemplate": false,
+      "nameVerified": true,
+      "note": "선택된 홈 모양을 하단 기준점으로 쓴다. 다른 탭에서 보이는 작은 홈 아이콘과 구분한다."
+    },
+    {
+      "path": "assets/홈/버튼/미션_우측목록.png",
+      "status": "reference",
+      "mode": "home",
+      "screenId": "home_quests",
+      "role": "candidate",
+      "templateId": "reference.home.quests",
+      "displayName": "홈 / 버튼 / 미션_우측목록.png",
+      "matchingTemplate": false,
+      "nameVerified": true,
+      "note": "알림이 있는 미션 목록 아이콘이다. M01의 노란 임무 배너와 분리한다."
+    },
+    {
+      "path": "assets/홈/전체화면/친구_목록_주고받기.png",
+      "status": "reference",
+      "mode": "friends",
+      "screenId": "reference_friends_list",
+      "role": "full_screen_reference",
+      "templateId": "reference.friends.list",
+      "displayName": "홈 / 전체화면 / 친구_목록_주고받기.png",
+      "matchingTemplate": false,
+      "nameVerified": true,
+      "note": "하단 주고 받기와 일일 발송 한도, 친구 수가 보인다. 합동의 동료 선택과 구분한다."
+    },
+    {
+      "path": "assets/홈/전체화면/친구_주고받기_보상획득.png",
+      "status": "reference",
+      "mode": "friends",
+      "screenId": "reference_friends_rice_reward",
+      "role": "full_screen_reference",
+      "templateId": "reference.friends.rice_reward",
+      "displayName": "홈 / 전체화면 / 친구_주고받기_보상획득.png",
+      "matchingTemplate": false,
+      "nameVerified": true,
+      "note": "친구 목록 위의 주먹밥 보상이다. 획득 수량을 고정하지 않는다."
+    },
+    {
+      "path": "assets/홈/전체화면/운세_최초확인_광고.png",
+      "status": "reference",
+      "mode": "fortune",
+      "screenId": "reference_fortune_fortune_ad",
+      "role": "full_screen_reference",
+      "templateId": "reference.fortune.fortune_ad",
+      "displayName": "홈 / 전체화면 / 운세_최초확인_광고.png",
+      "matchingTemplate": false,
+      "nameVerified": true,
+      "note": "광고 표시가 있는 운세 확인하기 단계다. 다시 뽑기와 구분한다."
+    },
+    {
+      "path": "assets/홈/버튼/하단_상점.png",
+      "status": "reference",
+      "mode": "home",
+      "screenId": "home_shop",
+      "role": "candidate",
+      "templateId": "reference.home.shop",
+      "displayName": "홈 / 버튼 / 하단_상점.png",
+      "matchingTemplate": false,
+      "nameVerified": true,
+      "note": "하단 왼쪽 기준점 후보. 잘린 아이콘이므로 단독 판정을 피한다."
+    },
+    {
+      "path": "assets/홈/버튼/하단_네코저택.png",
+      "status": "reference",
+      "mode": "home",
+      "screenId": "home_estate",
+      "role": "candidate",
+      "templateId": "reference.home.estate",
+      "displayName": "홈 / 버튼 / 하단_네코저택.png",
+      "matchingTemplate": false,
+      "nameVerified": true,
+      "note": "저택 진입 후보. 탭을 누른 후 인술·공방·방벽 세 탭으로 도착 여부를 확인한다."
+    },
+    {
+      "path": "assets/홈/버튼/하단_뽑기.png",
+      "status": "reference",
+      "mode": "home",
+      "screenId": "home_draw",
+      "role": "candidate",
+      "templateId": "reference.home.draw",
+      "displayName": "홈 / 버튼 / 하단_뽑기.png",
+      "matchingTemplate": false,
+      "nameVerified": true,
+      "note": "일반 뽑기 메뉴의 일부다. 네코 닌자 10회 버튼과 구분한다."
+    },
+    {
+      "path": "assets/홈/버튼/우측_친구.png",
+      "status": "reference",
+      "mode": "home",
+      "screenId": "home_friends",
+      "role": "candidate",
+      "templateId": "reference.home.friends",
+      "displayName": "홈 / 버튼 / 우측_친구.png",
+      "matchingTemplate": false,
+      "nameVerified": true,
+      "note": "녹색 알림이 포함되어 있다. 알림이 사라져도 같은 버튼일 수 있다."
+    },
+    {
+      "path": "assets/홈/버튼/우측_우편함.png",
+      "status": "reference",
+      "mode": "home",
+      "screenId": "home_mail",
+      "role": "candidate",
+      "templateId": "reference.home.mail",
+      "displayName": "홈 / 버튼 / 우측_우편함.png",
+      "matchingTemplate": false,
+      "nameVerified": true,
+      "note": "봉투 아이콘과 라벨을 확인한다. 우편함 내부 화면은 미수록이다."
+    },
+    {
+      "path": "assets/홈/버튼/우측_일일운세.png",
+      "status": "reference",
+      "mode": "home",
+      "screenId": "home_fortune",
+      "role": "candidate",
+      "templateId": "reference.home.fortune",
+      "displayName": "홈 / 버튼 / 우측_일일운세.png",
+      "matchingTemplate": false,
+      "nameVerified": true,
+      "note": "홈에서 운세 창으로 진입하는 아이콘이다. 광고 실행은 별도 단계다."
+    },
+    {
+      "path": "assets/공통/제목/임무성공.png",
+      "status": "required",
+      "mode": "common",
+      "screenId": "result_success_title",
+      "role": "title",
+      "templateId": "assets/images_nav/mission_success_title.png",
+      "displayName": "공통 / 제목 / 임무성공.png",
+      "matchingTemplate": true,
+      "nameVerified": true,
+      "note": "일반 임무·탑·합동에서 공통으로 검출된다. 진행 모드와 같은 프레임의 확인 버튼이 필요하다."
+    },
+    {
+      "path": "assets/공통/아이콘/임무성공_별3개.png",
+      "status": "reference",
+      "mode": "common",
+      "screenId": "result_success_stars3",
+      "role": "candidate",
+      "templateId": "reference.result.success.stars3",
+      "displayName": "공통 / 아이콘 / 임무성공_별3개.png",
+      "matchingTemplate": false,
+      "nameVerified": true,
+      "note": "세 별과 성공 제목이 함께 있다. 별이 없는 성공 사례도 있어 필수 조건으로 쓰지 않는다."
+    },
+    {
+      "path": "assets/공통/제목/임무실패_밝은제목.png",
+      "status": "reference",
+      "mode": "common",
+      "screenId": "failed_title",
+      "role": "candidate",
+      "templateId": "assets/images/image8.PNG",
+      "displayName": "공통 / 제목 / 임무실패_밝은제목.png",
+      "matchingTemplate": false,
+      "nameVerified": true,
+      "note": "전면 실패 제목. 어두운 팁 배경과의 상관도도 높으므로 팁 영역을 먼저 검사한다."
+    },
+    {
+      "path": "assets/공통/제목/임무실패_어두운제목.png",
+      "status": "required",
+      "mode": "common",
+      "screenId": "result_failed_title",
+      "role": "title",
+      "templateId": "assets/images_nav/mission_failed.png",
+      "displayName": "공통 / 제목 / 임무실패_어두운제목.png",
+      "matchingTemplate": true,
+      "nameVerified": true,
+      "note": "성장 팁 뒤에 어두워진 제목이다. 가림 여부를 먼저 판정하며 이 제목만으로 실패 확인을 누르지 않는다."
+    },
+    {
+      "path": "assets/공통/제목/성장팁_팝업전체영역.png",
+      "status": "reference",
+      "mode": "common",
+      "screenId": "result_failure_tip",
+      "role": "candidate",
+      "templateId": "reference.result.failure.tip",
+      "displayName": "공통 / 제목 / 성장팁_팝업전체영역.png",
+      "matchingTemplate": false,
+      "nameVerified": true,
+      "note": "성장을 위한 TIP 창의 전체 영역이다. 하단 확인 버튼을 누르기 전에 창이 사라졌는지 확인한다."
+    },
+    {
+      "path": "assets/공통/전체화면/735층_실패_성장팁표시.png",
+      "status": "reference",
+      "mode": "common",
+      "screenId": "reference_mission_failure_tip",
+      "role": "full_screen_reference",
+      "templateId": "reference.mission.failure_tip",
+      "displayName": "공통 / 전체화면 / 735층_실패_성장팁표시.png",
+      "matchingTemplate": false,
+      "nameVerified": true,
+      "note": "735층의 실패 사례다. 팁이 열려 있어 뒤쪽 확인 버튼은 입력 대상에서 제외한다. 모드는 진행 기록으로 확인한다."
+    },
+    {
+      "path": "assets/공통/전체화면/735층_실패_성장팁없음.png",
+      "status": "reference",
+      "mode": "common",
+      "screenId": "reference_mission_failure_result",
+      "role": "full_screen_reference",
+      "templateId": "reference.mission.failure_result",
+      "displayName": "공통 / 전체화면 / 735층_실패_성장팁없음.png",
+      "matchingTemplate": false,
+      "nameVerified": true,
+      "note": "735층 표시와 전면 확인 버튼이 보인다. 일반 임무의 관문 실패로 단정하지 않는다."
+    },
+    {
+      "path": "assets/임무/전체화면/임무_성공_별3개_2배보상표시.png",
+      "status": "reference",
+      "mode": "mission",
+      "screenId": "mission_success_double",
+      "role": "full_screen_reference",
+      "templateId": "reference.mission.success.double",
+      "displayName": "임무 / 전체화면 / 임무_성공_별3개_2배보상표시.png",
+      "matchingTemplate": false,
+      "nameVerified": true,
+      "note": "42관문 성공. 하단 왼쪽 광고와 오른쪽 확인이 함께 있다. 광고가 사라진 복귀 상태는 별도 검증이 필요하다."
+    },
+    {
+      "path": "assets/공통/전체화면/시련_탑_합동_거울_목록.png",
+      "status": "reference",
+      "mode": "home",
+      "screenId": "reference_home_trial_menu",
+      "role": "full_screen_reference",
+      "templateId": "reference.home.trial_menu",
+      "displayName": "공통 / 전체화면 / 시련_탑_합동_거울_목록.png",
+      "matchingTemplate": false,
+      "nameVerified": true,
+      "note": "합동과 거울에 훈련 입장이 두 번 나온다. 원하는 제목과 같은 영역의 버튼만 연결한다. 장식 속성은 R03으로 처리하지 않는다."
+    },
+    {
+      "path": "assets/거울/아이콘/속성_화둔.png",
       "status": "required",
       "mode": "mirror",
-      "screenId": "home_trial",
-      "role": "nav"
+      "screenId": "attr_fire",
+      "role": "button",
+      "templateId": "assets/images_nav/mirror_fire.png",
+      "displayName": "거울 / 아이콘 / 속성_화둔.png",
+      "matchingTemplate": true,
+      "nameVerified": true,
+      "note": "불꽃 표식. 속성 선택 화면 확인 후에만 검색한다."
     },
     {
-      "path": "assets/images_nav/mirror_beast.png",
+      "path": "assets/거울/아이콘/속성_비둔.png",
       "status": "required",
       "mode": "mirror",
       "screenId": "attr_beast",
-      "role": "button"
+      "role": "button",
+      "templateId": "assets/images_nav/mirror_beast.png",
+      "displayName": "거울 / 아이콘 / 속성_비둔.png",
+      "matchingTemplate": true,
+      "nameVerified": true,
+      "note": "비둔의 발바닥 표식이다. 속성 선택창을 확인한 뒤 사용한다."
     },
     {
-      "path": "assets/images_nav/mirror_earth.png",
+      "path": "assets/거울/아이콘/속성_풍둔.png",
+      "status": "required",
+      "mode": "mirror",
+      "screenId": "attr_wind",
+      "role": "button",
+      "templateId": "assets/images_nav/mirror_wind.png",
+      "displayName": "거울 / 아이콘 / 속성_풍둔.png",
+      "matchingTemplate": true,
+      "nameVerified": true,
+      "note": "회오리 표식. 시련 목록의 장식 이미지와 구별한다."
+    },
+    {
+      "path": "assets/거울/아이콘/속성_토둔.png",
       "status": "required",
       "mode": "mirror",
       "screenId": "attr_earth",
-      "role": "button"
+      "role": "button",
+      "templateId": "assets/images_nav/mirror_earth.png",
+      "displayName": "거울 / 아이콘 / 속성_토둔.png",
+      "matchingTemplate": true,
+      "nameVerified": true,
+      "note": "바위 표식. 속성 선택 단계 전용이다."
     },
     {
-      "path": "assets/images_nav/mirror_entry_reference.png",
+      "path": "assets/거울/아이콘/속성_수둔.png",
+      "status": "required",
+      "mode": "mirror",
+      "screenId": "attr_water",
+      "role": "button",
+      "templateId": "assets/images_nav/mirror_water.png",
+      "displayName": "거울 / 아이콘 / 속성_수둔.png",
+      "matchingTemplate": true,
+      "nameVerified": true,
+      "note": "눈 결정 표식. 전투 중 인법 아이콘과 구분한다."
+    },
+    {
+      "path": "assets/거울/아이콘/속성_뇌둔.png",
+      "status": "required",
+      "mode": "mirror",
+      "screenId": "attr_thunder",
+      "role": "button",
+      "templateId": "assets/images_nav/mirror_thunder.png",
+      "displayName": "거울 / 아이콘 / 속성_뇌둔.png",
+      "matchingTemplate": true,
+      "nameVerified": true,
+      "note": "번개 표식. 시련 목록의 장식 이미지와 구별한다."
+    },
+    {
+      "path": "assets/거울/전체화면/뇌둔_도전층입장.png",
       "status": "reference",
       "mode": "mirror",
       "screenId": "entry_reference",
       "role": "full_screen_reference",
-      "note": "전체 화면 참조. 그대로 matchTemplate 전체 검색하지 않음"
+      "templateId": "assets/images_nav/mirror_entry_reference.png",
+      "displayName": "거울 / 전체화면 / 뇌둔_도전층입장.png",
+      "matchingTemplate": false,
+      "nameVerified": true,
+      "note": "뇌둔 거울에서 도전층을 보는 화면이다. 층수와 캐릭터는 변한다. 속성 선택 전체 화면으로 사용하지 않는다."
     },
     {
-      "path": "assets/images_nav/mirror_fire.png",
-      "status": "required",
+      "path": "assets/거울/전체화면/인법선택_후보1장.png",
+      "status": "reference",
       "mode": "mirror",
-      "screenId": "attr_fire",
-      "role": "button"
-    },
-    {
-      "path": "assets/images_nav/mirror_thunder.png",
-      "status": "required",
-      "mode": "mirror",
-      "screenId": "attr_thunder",
-      "role": "button"
-    },
-    {
-      "path": "assets/images_nav/mirror_training.png",
-      "status": "required",
-      "mode": "mirror",
-      "screenId": "training",
-      "role": "nav"
-    },
-    {
-      "path": "assets/images_nav/mirror_water.png",
-      "status": "required",
-      "mode": "mirror",
-      "screenId": "attr_water",
-      "role": "button"
-    },
-    {
-      "path": "assets/images_nav/mirror_wind.png",
-      "status": "required",
-      "mode": "mirror",
-      "screenId": "attr_wind",
-      "role": "button"
-    },
-    {
-      "path": "assets/images_nav/mission.png",
-      "status": "required",
-      "mode": "mission",
-      "screenId": "home_mission",
-      "role": "nav"
-    },
-    {
-      "path": "assets/images_nav/mission_clear.png",
-      "status": "required",
-      "mode": "mission",
-      "screenId": "common_result_confirm",
-      "role": "button",
-      "note": "성공/실패 공통 버튼. 성공 단독 판정 금지"
-    },
-    {
-      "path": "assets/images_nav/mission_double_reward.png",
-      "status": "required",
-      "mode": "mission",
-      "screenId": "result_optional_double_reward",
-      "role": "icon",
-      "note": "임무 성공 제목+공용 확인이 동시에 감지된 화면에서만 사용. 작은 재생 아이콘 ROI를 찾고 버튼 중앙을 탭한다."
-    },
-    {
-      "path": "assets/images_nav/mission_energy_empty_reference.png",
-      "status": "required",
-      "mode": "mission",
-      "screenId": "energy_empty",
+      "screenId": "reference_mirror_cards_three_first",
       "role": "full_screen_reference",
-      "note": "전체 화면 참조. ROI 추출해 소진 팝업 판별"
+      "templateId": "reference.mirror.cards_three_first",
+      "displayName": "거울 / 전체화면 / 인법선택_후보1장.png",
+      "matchingTemplate": false,
+      "nameVerified": true,
+      "note": "보이는 카드는 한 장인데 안내는 2개 선택이다. 전환 중인지 재확인하고 같은 카드를 두 번 누르지 않는다."
     },
     {
-      "path": "assets/images_nav/mission_enter.png",
-      "status": "required",
-      "mode": "mission",
-      "screenId": "enter_stage",
-      "role": "button"
-    },
-    {
-      "path": "assets/images_nav/mission_failed.png",
-      "status": "required",
-      "mode": "mission",
-      "screenId": "result_failed_title",
-      "role": "title",
-      "note": "명시적 실패 제목. 결과 확인 버튼은 따로 탐색"
-    },
-    {
-      "path": "assets/images_nav/mission_level_up.png",
-      "status": "required",
-      "mode": "mission",
-      "screenId": "level_up_popup",
-      "role": "popup"
-    },
-    {
-      "path": "assets/images_nav/mission_rank_extreme.png",
-      "status": "required",
-      "mode": "mission",
-      "screenId": "rank_extreme",
-      "role": "tab"
-    },
-    {
-      "path": "assets/images_nav/mission_rank_lower.png",
-      "status": "required",
-      "mode": "mission",
-      "screenId": "rank_lower",
-      "role": "tab"
-    },
-    {
-      "path": "assets/images_nav/mission_rank_upper.png",
-      "status": "required",
-      "mode": "mission",
-      "screenId": "rank_upper",
-      "role": "tab"
-    },
-    {
-      "path": "assets/images_nav/mission_success_startup_reference.png",
-      "status": "excluded",
-      "mode": "excluded",
-      "screenId": "outside_v01",
-      "role": "reference"
-    },
-    {
-      "path": "assets/images_nav/mission_success_title.png",
-      "status": "required",
-      "mode": "mission",
-      "screenId": "result_success_title",
-      "role": "title",
-      "note": "mission_clear와 같은 프레임에서 확인"
-    },
-    {
-      "path": "assets/images_nav/neko_ninja_result.png",
-      "status": "required",
-      "mode": "neko_ninja",
-      "screenId": "summon_result_reference",
+      "path": "assets/거울/전체화면/인법선택_후보2장.png",
+      "status": "reference",
+      "mode": "mirror",
+      "screenId": "mirror_cards_two",
       "role": "full_screen_reference",
-      "note": "어두워진 제목과 결과의 계속 안내 2개 ROI 교차 검사. 결과에서만 계속하기 탭."
+      "templateId": "reference.mirror.cards.two",
+      "displayName": "거울 / 전체화면 / 인법선택_후보2장.png",
+      "matchingTemplate": false,
+      "nameVerified": true,
+      "note": "두 카드가 좌우로 떨어져 있다. 같은 카드가 다시 선택 해제되는 상황을 검사한다."
     },
     {
-      "path": "assets/images_nav/neko_ninja_summon.png",
-      "status": "required",
+      "path": "assets/거울/전체화면/인법선택_후보3장.png",
+      "status": "reference",
+      "mode": "mirror",
+      "screenId": "reference_mirror_cards_three_second",
+      "role": "full_screen_reference",
+      "templateId": "reference.mirror.cards_three_second",
+      "displayName": "거울 / 전체화면 / 인법선택_후보3장.png",
+      "matchingTemplate": false,
+      "nameVerified": true,
+      "note": "가운데 세 카드와 하단 확인을 검증한다. 2/2는 화면의 진행 표시다."
+    },
+    {
+      "path": "assets/거울/전체화면/인법선택_후보4장_특수카드포함.png",
+      "status": "reference",
+      "mode": "mirror",
+      "screenId": "reference_mirror_cards_four_bigi",
+      "role": "full_screen_reference",
+      "templateId": "reference.mirror.cards_four_bigi",
+      "displayName": "거울 / 전체화면 / 인법선택_후보4장_특수카드포함.png",
+      "matchingTemplate": false,
+      "nameVerified": true,
+      "note": "보라색 인물 카드까지 네 장이다. 카드 수만 확인하며 우선순위가 비어 있는 동안 자동 선택하지 않는다."
+    },
+    {
+      "path": "assets/거울/전체화면/전투_인법4칸_파란비기표시.png",
+      "status": "reference",
+      "mode": "mirror",
+      "screenId": "reference_mirror_battle_hud",
+      "role": "full_screen_reference",
+      "templateId": "reference.mirror.battle_hud",
+      "displayName": "거울 / 전체화면 / 전투_인법4칸_파란비기표시.png",
+      "matchingTemplate": false,
+      "nameVerified": true,
+      "note": "우측 인법 네 칸 아래에 파란 발광 초상화가 있다. 카드 선택창이 아니며 빈 칸도 있다."
+    },
+    {
+      "path": "assets/거울/전체화면/전투_인법5칸_붉은비기표시.png",
+      "status": "reference",
+      "mode": "mirror",
+      "screenId": "mirror_battle_five",
+      "role": "full_screen_reference",
+      "templateId": "reference.mirror.battle.five",
+      "displayName": "거울 / 전체화면 / 전투_인법5칸_붉은비기표시.png",
+      "matchingTemplate": false,
+      "nameVerified": true,
+      "note": "우측 인법 다섯 칸 아래에 붉은 발광 초상화가 있다. 사용 가능 여부는 별도 검증한다."
+    },
+    {
+      "path": "assets/시노비의탑/전체화면/도전층선택_입장.png",
+      "status": "reference",
+      "mode": "shinobi_tower",
+      "screenId": "reference_shinobi_tower_floor_selection",
+      "role": "full_screen_reference",
+      "templateId": "reference.shinobi_tower.floor_selection",
+      "displayName": "시노비의탑 / 전체화면 / 도전층선택_입장.png",
+      "matchingTemplate": false,
+      "nameVerified": true,
+      "note": "제142층이 도전 가능하다. 미개방·클리어 층과 도전 가능 표시를 구별한다."
+    },
+    {
+      "path": "assets/시노비의탑/전체화면/등장요마_시련조건.png",
+      "status": "reference",
+      "mode": "shinobi_tower",
+      "screenId": "reference_shinobi_tower_conditions",
+      "role": "full_screen_reference",
+      "templateId": "reference.shinobi_tower.conditions",
+      "displayName": "시노비의탑 / 전체화면 / 등장요마_시련조건.png",
+      "matchingTemplate": false,
+      "nameVerified": true,
+      "note": "조건 세 가지와 하단 확인이 있다. 탑의 층과 직전 진입 경로를 함께 본다."
+    },
+    {
+      "path": "assets/시노비의탑/전체화면/인법선택_4장중2장_첫회.png",
+      "status": "reference",
+      "mode": "shinobi_tower",
+      "screenId": "reference_shinobi_tower_skill_selection",
+      "role": "full_screen_reference",
+      "templateId": "reference.shinobi_tower.skill_selection",
+      "displayName": "시노비의탑 / 전체화면 / 인법선택_4장중2장_첫회.png",
+      "matchingTemplate": false,
+      "nameVerified": true,
+      "note": "1/5와 2개 선택 안내가 보인다. 메모의 후반 반복 횟수는 추가 캡처로 확인한다."
+    },
+    {
+      "path": "assets/시노비의탑/전체화면/142층_성공.png",
+      "status": "reference",
+      "mode": "shinobi_tower",
+      "screenId": "reference_shinobi_tower_success_142",
+      "role": "full_screen_reference",
+      "templateId": "reference.shinobi_tower.success_142",
+      "displayName": "시노비의탑 / 전체화면 / 142층_성공.png",
+      "matchingTemplate": false,
+      "nameVerified": true,
+      "note": "제142층과 Wave 3/3, 확인 버튼이 있다. 일반 임무 광고 분기로 보내지 않는다."
+    },
+    {
+      "path": "assets/합동강화/전체화면/30층_동료초대대기.png",
+      "status": "reference",
+      "mode": "cooperative_training",
+      "screenId": "reference_cooperative_training_floor30_no_companion",
+      "role": "full_screen_reference",
+      "templateId": "reference.cooperative_training.floor30_no_companion",
+      "displayName": "합동강화 / 전체화면 / 30층_동료초대대기.png",
+      "matchingTemplate": false,
+      "nameVerified": true,
+      "note": "30층의 빈 동료 자리와 초대 가능 문구가 보인다. 27층 사례와 같은 단계의 변형이다."
+    },
+    {
+      "path": "assets/합동강화/전체화면/27층_동료초대대기.png",
+      "status": "reference",
+      "mode": "cooperative_training",
+      "screenId": "reference_cooperative_training_floor27_no_companion",
+      "role": "full_screen_reference",
+      "templateId": "reference.cooperative_training.floor27_no_companion",
+      "displayName": "합동강화 / 전체화면 / 27층_동료초대대기.png",
+      "matchingTemplate": false,
+      "nameVerified": true,
+      "note": "27층의 동료 미선택 상태다. 층 선택 화살표와 빈 자리를 확인한다."
+    },
+    {
+      "path": "assets/합동강화/전체화면/친구목록_동료선택.png",
+      "status": "reference",
+      "mode": "cooperative_training",
+      "screenId": "reference_cooperative_training_companion_list",
+      "role": "full_screen_reference",
+      "templateId": "reference.cooperative_training.companion_list",
+      "displayName": "합동강화 / 전체화면 / 친구목록_동료선택.png",
+      "matchingTemplate": false,
+      "nameVerified": true,
+      "note": "같이 하기와 동료 랜덤이 표시된다. 일일 선물을 보내는 친구 목록과 구분한다."
+    },
+    {
+      "path": "assets/합동강화/전체화면/27층_동료선택완료.png",
+      "status": "reference",
+      "mode": "cooperative_training",
+      "screenId": "reference_cooperative_training_companion_selected",
+      "role": "full_screen_reference",
+      "templateId": "reference.cooperative_training.companion_selected",
+      "displayName": "합동강화 / 전체화면 / 27층_동료선택완료.png",
+      "matchingTemplate": false,
+      "nameVerified": true,
+      "note": "두 인물과 동료 변경, 도전 가능 표시가 보인다. 입장 완료를 뜻하지 않는다."
+    },
+    {
+      "path": "assets/합동강화/전체화면/등장요마_시련조건.png",
+      "status": "reference",
+      "mode": "cooperative_training",
+      "screenId": "reference_cooperative_training_conditions",
+      "role": "full_screen_reference",
+      "templateId": "reference.cooperative_training.conditions",
+      "displayName": "합동강화 / 전체화면 / 등장요마_시련조건.png",
+      "matchingTemplate": false,
+      "nameVerified": true,
+      "note": "합동 전투에 진입한 뒤의 조건 확인창이다. 탑과 비슷하므로 양쪽 전투 표시도 본다."
+    },
+    {
+      "path": "assets/합동강화/전체화면/인법선택_4장중2장.png",
+      "status": "reference",
+      "mode": "cooperative_training",
+      "screenId": "reference_cooperative_training_skill_selection",
+      "role": "full_screen_reference",
+      "templateId": "reference.cooperative_training.skill_selection",
+      "displayName": "합동강화 / 전체화면 / 인법선택_4장중2장.png",
+      "matchingTemplate": false,
+      "nameVerified": true,
+      "note": "좌우 인법 표시와 중앙 후보 네 장, 2개 선택 안내가 보인다."
+    },
+    {
+      "path": "assets/합동강화/전체화면/전투진행.png",
+      "status": "reference",
+      "mode": "cooperative_training",
+      "screenId": "reference_cooperative_training_battle",
+      "role": "full_screen_reference",
+      "templateId": "reference.cooperative_training.battle",
+      "displayName": "합동강화 / 전체화면 / 전투진행.png",
+      "matchingTemplate": false,
+      "nameVerified": true,
+      "note": "좌우 인법과 두 캐릭터가 보인다. 웨이브 숫자와 적 위치를 고정하지 않는다."
+    },
+    {
+      "path": "assets/합동강화/전체화면/일시정지_포기또는계속.png",
+      "status": "reference",
+      "mode": "cooperative_training",
+      "screenId": "reference_cooperative_training_pause",
+      "role": "full_screen_reference",
+      "templateId": "reference.cooperative_training.pause",
+      "displayName": "합동강화 / 전체화면 / 일시정지_포기또는계속.png",
+      "matchingTemplate": false,
+      "nameVerified": true,
+      "note": "포기하기와 계속하기 팝업이다. 훈련 종료 선택창과 별개다."
+    },
+    {
+      "path": "assets/합동강화/전체화면/훈련종료또는계속진행_선택.png",
+      "status": "reference",
+      "mode": "cooperative_training",
+      "screenId": "reference_cooperative_training_training_continue",
+      "role": "full_screen_reference",
+      "templateId": "reference.cooperative_training.training_continue",
+      "displayName": "합동강화 / 전체화면 / 훈련종료또는계속진행_선택.png",
+      "matchingTemplate": false,
+      "nameVerified": true,
+      "note": "훈련 종료와 계속 진행, 제한 시간이 보인다. 최종 성공으로 처리하면 안 된다."
+    },
+    {
+      "path": "assets/합동강화/전체화면/27층_성공.png",
+      "status": "reference",
+      "mode": "cooperative_training",
+      "screenId": "reference_cooperative_training_success",
+      "role": "full_screen_reference",
+      "templateId": "reference.cooperative_training.success",
+      "displayName": "합동강화 / 전체화면 / 27층_성공.png",
+      "matchingTemplate": false,
+      "nameVerified": true,
+      "note": "내가 입힌 피해와 동료가 입힌 피해가 두 열로 나온다. 훈련 종료 선택창과 구분한다."
+    },
+    {
+      "path": "assets/뽑기/전체화면/네코_닌자_뽑기.png",
+      "status": "reference",
       "mode": "neko_ninja",
       "screenId": "summon_page_reference",
       "role": "full_screen_reference",
-      "note": "네코 닌자 제목·10회 버튼·뽑기 탭 3개 ROI 교차 검사. 전체 화면을 단일 버튼 템플릿으로 검색하지 않는다."
+      "templateId": "assets/images_nav/neko_ninja_summon.png",
+      "displayName": "뽑기 / 전체화면 / 네코_닌자_뽑기.png",
+      "matchingTemplate": false,
+      "nameVerified": true,
+      "note": "네코 닌자 제목·10회·활성 뽑기 탭을 함께 본다. 실행 후 결과가 확인되기 전까지 중복 입력을 막는다."
     },
     {
-      "path": "assets/images_nav/reroll.png",
-      "status": "required",
-      "mode": "mission",
-      "screenId": "card_reroll",
-      "role": "button"
+      "path": "assets/뽑기/전체화면/네코_닌자_10회_결과.png",
+      "status": "reference",
+      "mode": "neko_ninja",
+      "screenId": "summon_result_reference",
+      "role": "full_screen_reference",
+      "templateId": "assets/images_nav/neko_ninja_result.png",
+      "displayName": "뽑기 / 전체화면 / 네코_닌자_10회_결과.png",
+      "matchingTemplate": false,
+      "nameVerified": true,
+      "note": "두 줄의 보상과 화면을 터치하여 계속 안내가 있다. 결과에서 10회 입력을 반복하지 않는다."
     },
     {
-      "path": "assets/images_nav/roulette_ok.png",
-      "status": "required",
-      "mode": "mission",
-      "screenId": "roulette_confirm",
-      "role": "button"
+      "path": "assets/네코저택/전체화면/인술목록_연구알림있음.png",
+      "status": "reference",
+      "mode": "estate",
+      "screenId": "estate_arts_badge",
+      "role": "full_screen_reference",
+      "templateId": "reference.estate.arts.badge",
+      "displayName": "네코저택 / 전체화면 / 인술목록_연구알림있음.png",
+      "matchingTemplate": false,
+      "nameVerified": true,
+      "note": "우측 상단 인법 연구에 녹색 알림이 있다. 각 인술의 점과 구분한다."
     },
     {
-      "path": "assets/images_nav/roulette_skip.png",
-      "status": "required",
-      "mode": "mission",
-      "screenId": "roulette_skip",
-      "role": "button"
+      "path": "assets/네코저택/전체화면/공방_세곳모두_수령가능.png",
+      "status": "reference",
+      "mode": "estate",
+      "screenId": "estate_workshop_ready",
+      "role": "full_screen_reference",
+      "templateId": "reference.estate.workshop.ready",
+      "displayName": "네코저택 / 전체화면 / 공방_세곳모두_수령가능.png",
+      "matchingTemplate": false,
+      "nameVerified": true,
+      "note": "코인 주조소·장식품 공방·정련석 공방의 수령하기가 모두 활성화되어 있다."
     },
     {
-      "path": "assets/images_nav/startup_tap_to_start_reference.png",
-      "status": "excluded",
-      "mode": "excluded",
-      "screenId": "outside_v01",
-      "role": "reference"
+      "path": "assets/네코저택/전체화면/공방_코인_보상획득.png",
+      "status": "reference",
+      "mode": "estate",
+      "screenId": "estate_workshop_coins",
+      "role": "full_screen_reference",
+      "templateId": "reference.estate.workshop.coins",
+      "displayName": "네코저택 / 전체화면 / 공방_코인_보상획득.png",
+      "matchingTemplate": false,
+      "nameVerified": true,
+      "note": "코인 12칸 보상과 공방 배경을 확인한다. 다음 공방의 수령 상태는 별도로 확인한다."
+    },
+    {
+      "path": "assets/네코저택/전체화면/공방_장식품_보상획득.png",
+      "status": "reference",
+      "mode": "estate",
+      "screenId": "estate_workshop_items",
+      "role": "full_screen_reference",
+      "templateId": "reference.estate.workshop.items",
+      "displayName": "네코저택 / 전체화면 / 공방_장식품_보상획득.png",
+      "matchingTemplate": false,
+      "nameVerified": true,
+      "note": "공방 배경에 장식품 보상이 표시된다. 공통 보상 제목만으로 종류를 판정하지 않는다."
+    },
+    {
+      "path": "assets/네코저택/전체화면/공방_일부수령_정련석수령가능.png",
+      "status": "reference",
+      "mode": "estate",
+      "screenId": "estate_workshop_partial",
+      "role": "full_screen_reference",
+      "templateId": "reference.estate.workshop.partial",
+      "displayName": "네코저택 / 전체화면 / 공방_일부수령_정련석수령가능.png",
+      "matchingTemplate": false,
+      "nameVerified": true,
+      "note": "위 두 곳은 회색이고 정련석 공방 수령하기는 활성 상태다. 전체 수령 완료로 처리하지 않는다."
+    },
+    {
+      "path": "assets/네코저택/전체화면/연구_광고시청과인법연구_선택.png",
+      "status": "reference",
+      "mode": "estate",
+      "screenId": "estate_research_ad",
+      "role": "full_screen_reference",
+      "templateId": "reference.estate.research.ad",
+      "displayName": "네코저택 / 전체화면 / 연구_광고시청과인법연구_선택.png",
+      "matchingTemplate": false,
+      "nameVerified": true,
+      "note": "광고 시청과 인법 연구가 나란히 있다. 광고 보상과 재료를 사용하는 연구를 구분한다."
+    },
+    {
+      "path": "assets/네코저택/전체화면/연구_재료1개_보상획득.png",
+      "status": "reference",
+      "mode": "estate",
+      "screenId": "estate_research_reward",
+      "role": "full_screen_reference",
+      "templateId": "reference.estate.research.reward",
+      "displayName": "네코저택 / 전체화면 / 연구_재료1개_보상획득.png",
+      "matchingTemplate": false,
+      "nameVerified": true,
+      "note": "인법 연구 창 위에 재료 한 개가 표시된다. 연구 자체가 끝났다는 근거로 쓰지 않는다."
+    },
+    {
+      "path": "assets/네코저택/전체화면/연구_광고없음_인법연구단독.png",
+      "status": "reference",
+      "mode": "estate",
+      "screenId": "estate_research_single",
+      "role": "full_screen_reference",
+      "templateId": "reference.estate.research.single",
+      "displayName": "네코저택 / 전체화면 / 연구_광고없음_인법연구단독.png",
+      "matchingTemplate": false,
+      "nameVerified": true,
+      "note": "재료 85/12와 인법 연구 단독 버튼이 보인다. 광고 자리에 있던 좌표를 재사용하지 않는다."
+    },
+    {
+      "path": "assets/네코저택/전체화면/인술목록_연구알림없음.png",
+      "status": "reference",
+      "mode": "estate",
+      "screenId": "estate_arts_clear",
+      "role": "full_screen_reference",
+      "templateId": "reference.estate.arts.clear",
+      "displayName": "네코저택 / 전체화면 / 인술목록_연구알림없음.png",
+      "matchingTemplate": false,
+      "nameVerified": true,
+      "note": "인법 연구 버튼의 녹색 점이 사라진 인술 목록이다. 모든 숙제의 완료를 뜻하지 않는다."
+    },
+    {
+      "path": "assets/홈/전체화면/운세_건강운평_광고재뽑기.png",
+      "status": "reference",
+      "mode": "fortune",
+      "screenId": "reference_fortune_neutral_ad_reroll",
+      "role": "full_screen_reference",
+      "templateId": "reference.fortune.neutral_ad_reroll",
+      "displayName": "홈 / 전체화면 / 운세_건강운평_광고재뽑기.png",
+      "matchingTemplate": false,
+      "nameVerified": true,
+      "note": "건강운 평과 광고 보고 다시 뽑기가 보인다. 횟수는 캡처 순서만으로 결정하지 않는다."
+    },
+    {
+      "path": "assets/홈/전체화면/운세_이동운대길_광고재뽑기.png",
+      "status": "reference",
+      "mode": "daily",
+      "screenId": "daily_fortune_travel_ad",
+      "role": "full_screen_reference",
+      "templateId": "reference.daily.fortune.travel_ad",
+      "displayName": "홈 / 전체화면 / 운세_이동운대길_광고재뽑기.png",
+      "matchingTemplate": false,
+      "nameVerified": true,
+      "note": "이동운 대길과 전투 진행속도 증가 예시다. 광고 버튼이 보여도 원하는 운세를 얻었다면 보존한다."
+    },
+    {
+      "path": "assets/홈/제목/운세_이동운_문구.png",
+      "status": "reference",
+      "mode": "daily",
+      "screenId": "daily_fortune_travel_text",
+      "role": "candidate",
+      "templateId": "reference.daily.fortune.travel_text",
+      "displayName": "홈 / 제목 / 운세_이동운_문구.png",
+      "matchingTemplate": false,
+      "nameVerified": true,
+      "note": "이동운 세 글자만 포함한다. 대길 등급이나 효과 수치까지 일치한다는 뜻은 아니다."
+    },
+    {
+      "path": "assets/홈/전체화면/운세_학업운소길_재화50.png",
+      "status": "reference",
+      "mode": "fortune",
+      "screenId": "reference_fortune_small_luck_paid_draw",
+      "role": "full_screen_reference",
+      "templateId": "reference.fortune.small_luck_paid_draw",
+      "displayName": "홈 / 전체화면 / 운세_학업운소길_재화50.png",
+      "matchingTemplate": false,
+      "nameVerified": true,
+      "note": "광고 자리에 파란 재화 50이 표시된다. 광고 자동화 중단을 검증하는 표본이다."
+    },
+    {
+      "path": "assets/시노비패스/전체화면/정련의길2_구매완료_보상목록.png",
+      "status": "reference",
+      "mode": "shinobi_pass",
+      "screenId": "reference_shinobi_pass_rewards",
+      "role": "full_screen_reference",
+      "templateId": "reference.shinobi_pass.rewards",
+      "displayName": "시노비패스 / 전체화면 / 정련의길2_구매완료_보상목록.png",
+      "matchingTemplate": false,
+      "nameVerified": true,
+      "note": "정련의 길 II 탭의 구매 완료와 보상 목록이다. 모두 받기 표시만으로 미수령을 단정하지 않는다."
     }
   ],
   "criticalRules": [
     {
       "id": "mission_result_success",
+      "enabled": false,
+      "effect": "NeedsUserAction",
+      "mode": "mission",
       "requiresSameFrame": [
-        "assets/images_nav/mission_success_title.png",
-        "assets/images_nav/mission_clear.png"
+        "result_success_title",
+        "fresh_confirmation"
       ],
       "excludes": [
-        "assets/images_nav/mission_failed.png"
+        "tower",
+        "cooperative_training",
+        "failure"
       ],
-      "effect": "confirmed_success"
+      "confirmationWithAd": "right"
     },
     {
       "id": "mission_result_failure",
-      "requires": [
-        "assets/images_nav/mission_failed.png"
-      ],
-      "confirmButton": "assets/images_nav/mission_clear.png",
-      "effect": "confirmed_failure"
+      "enabled": false,
+      "effect": "NeedsUserAction",
+      "mode": "mission",
+      "checkGrowthTipFirst": true,
+      "inferModeFromFloor": false
     },
     {
       "id": "mission_card",
-      "anyOf": [
-        "assets/images_nav/reroll.png",
-        "mission_three_card_layout",
-        "extreme_acquired_layout"
-      ],
-      "effect": "run_skill_priorities"
+      "enabled": false,
+      "effect": "NeedsUserAction"
     },
     {
       "id": "mirror_card",
-      "requires": [
-        "assets/images/image5.PNG",
-        "mirror_card_layout_4_3_2_1"
-      ],
-      "effect": "select_cards_then_confirm"
+      "enabled": false,
+      "effect": "NeedsUserAction"
     },
     {
       "id": "mirror_failure",
-      "requires": [
-        "assets/images/image8.PNG"
-      ],
-      "confirmButton": "assets/images/image9.PNG",
-      "effect": "retry_entry"
+      "enabled": false,
+      "effect": "NeedsUserAction"
     },
     {
       "id": "mirror_success_candidate",
-      "requires": [
-        "assets/images/image6.PNG"
-      ],
-      "alsoRequires": "UNVERIFIED_ADD_SECONDARY_SCREEN_EVIDENCE",
-      "effect": "do_not_click_until_verified"
+      "enabled": false,
+      "effect": "NeedsUserAction"
     },
     {
       "id": "mission_double_reward_optional",
       "onlyAfter": "mission_result_success",
-      "requiresSameFrame": [
-        "assets/images_nav/mission_success_title.png",
-        "assets/images_nav/mission_clear.png"
-      ],
       "option": "mission.doubleReward.enabled",
-      "optionalEvidence": "assets/images_nav/mission_double_reward.png",
-      "action": "tap_double_button_center_once_then_wait_for_distinct_screen_transition_and_return_to_success",
       "forbidden": "tap_old_confirm_coordinates_during_ad_or_reward_screen",
-      "effect": "return_to_success_then_locate_fresh_mission_clear"
+      "enabled": false,
+      "effect": "NeedsUserAction"
     },
     {
       "id": "neko_summon_page",
       "mode": "neko_ninja",
-      "requires": [
-        "assets/images_nav/neko_ninja_summon.png"
-      ],
-      "roiCount": 3,
-      "action": "tap_ten_draw_at_normalized_305_1164_once_then_verify_transition",
       "forbidden": "tap_on_unknown_screen_or_during_pending_verification",
-      "effect": "neko_result_or_next_summon_page"
+      "enabled": false,
+      "effect": "NeedsUserAction"
     },
     {
       "id": "neko_summon_result",
       "mode": "neko_ninja",
-      "requires": [
-        "assets/images_nav/neko_ninja_result.png"
-      ],
-      "roiCount": 2,
-      "action": "tap_continue_at_normalized_305_1164_once_then_verify_transition",
       "forbidden": "assume_result_from_summon_page_alone",
-      "effect": "neko_summon_page_or_wait"
+      "enabled": false,
+      "effect": "NeedsUserAction"
+    },
+    {
+      "id": "home_mission",
+      "enabled": false,
+      "blockOverlays": [
+        "friends",
+        "reward",
+        "fortune"
+      ],
+      "requiresNextScreen": "M02",
+      "effect": "NeedsUserAction"
     }
   ],
   "priorityFolders": {
-    "lower": "assets/skill_priority/lower_mission",
-    "upper": "assets/skill_priority/upper_mission",
-    "extreme": "assets/skill_priority/extreme_mission"
+    "lower": "assets/임무/인법/하위",
+    "upper": "assets/임무/인법/상위",
+    "extreme": "assets/임무/인법/극의"
   },
-  "skillCardOrderRule": "ascending_numeric_filename_prefix_if_match_above_context_threshold"
+  "skillCardOrderRule": "mission.skillPriorities ordered registered IDs only",
+  "referenceCases": [
+    {
+      "id": "P01",
+      "title": "홈 임무와 미션",
+      "steps": [
+        "M01"
+      ],
+      "expected": "기본 홈에서 M01 임무 진입 후보를 찾는다. 우측 미션 아이콘을 입력 대상으로 삼지 않는다.",
+      "referenceId": "reference.home.main",
+      "compareWith": [
+        "assets/images_nav/mission.png",
+        "reference.home.quests",
+        "reference.home.selected"
+      ]
+    },
+    {
+      "id": "P02",
+      "title": "친구 목록 아래 홈",
+      "steps": [
+        "M01",
+        "R01"
+      ],
+      "expected": "임무 배너가 보여도 친구 창이 앞에 있으므로 M01 진입을 차단한다.",
+      "referenceId": "reference.friends.list",
+      "compareWith": [
+        "reference.home.main",
+        "reference.fortune.fortune_ad",
+        "reference.friends.rice_reward"
+      ]
+    },
+    {
+      "id": "H03",
+      "title": "운세가 홈을 가린 경우",
+      "steps": [
+        "M01"
+      ],
+      "expected": "운세 팝업이 있는 동안 뒤쪽 배너가 일치해도 홈 입력을 차단한다.",
+      "referenceId": "reference.fortune.fortune_ad",
+      "compareWith": [
+        "reference.home.main",
+        "assets/images_nav/mission.png"
+      ]
+    },
+    {
+      "id": "H04",
+      "title": "친구 보상이 목록을 가린 경우",
+      "steps": [
+        "M01"
+      ],
+      "expected": "친구 보상 오버레이가 사라지기 전까지 M01을 보류한다.",
+      "referenceId": "reference.friends.rice_reward",
+      "compareWith": [
+        "reference.home.main",
+        "assets/images_nav/mission.png"
+      ]
+    },
+    {
+      "id": "P03",
+      "title": "중복된 훈련 입장",
+      "steps": [
+        "R02"
+      ],
+      "expected": "R02에서는 거울 제목 아래 버튼을 고른다. 중간 합동 훈련 입장과 장식 아이콘을 제외한다.",
+      "referenceId": "reference.home.trial_menu",
+      "compareWith": [
+        "assets/images_nav/mirror_entry_reference.png",
+        "assets/images_nav/mirror_fire.png"
+      ]
+    },
+    {
+      "id": "P04",
+      "title": "광고와 확인 동시 표시",
+      "steps": [
+        "M12",
+        "M12A"
+      ],
+      "expected": "하단 오른쪽 확인과 왼쪽 2배 광고를 구분한다. 결과 확인 전 광고를 실행하지 않는다.",
+      "referenceId": "reference.mission.success.double",
+      "compareWith": [
+        "assets/images_nav/mission_success_title.png",
+        "reference.result.success.stars3",
+        "reference.shinobi_tower.success_142",
+        "reference.cooperative_training.success"
+      ]
+    },
+    {
+      "id": "P05",
+      "title": "다른 모드의 성공 제목",
+      "steps": [
+        "M12"
+      ],
+      "expected": "공통 성공 제목과 확인이 검출돼도 일반 임무 성공이나 광고 분기로 보내지 않는다.",
+      "referenceId": "reference.shinobi_tower.success_142",
+      "compareWith": [
+        "reference.mission.success.double",
+        "assets/images_nav/mission_success_title.png"
+      ]
+    },
+    {
+      "id": "P06",
+      "title": "다른 모드의 성공 제목",
+      "steps": [
+        "M12"
+      ],
+      "expected": "공통 성공 제목과 확인이 검출돼도 일반 임무 성공이나 광고 분기로 보내지 않는다.",
+      "referenceId": "reference.cooperative_training.success",
+      "compareWith": [
+        "reference.mission.success.double",
+        "assets/images_nav/mission_success_title.png"
+      ]
+    },
+    {
+      "id": "P07",
+      "title": "성장 팁이 열린 실패",
+      "steps": [
+        "M11",
+        "R09"
+      ],
+      "expected": "팁을 먼저 판정하고 가려진 확인을 차단한다. 모드는 이전 기록을 따른다.",
+      "referenceId": "reference.mission.failure_tip",
+      "compareWith": [
+        "reference.mission.failure_result",
+        "reference.result.failure.tip",
+        "assets/images_nav/mission_failed.png"
+      ]
+    },
+    {
+      "id": "P08",
+      "title": "팁 없는 실패",
+      "steps": [
+        "M11",
+        "R09"
+      ],
+      "expected": "실패 제목과 확인을 검출하되 화면만으로 임무와 거울을 확정하지 않는다.",
+      "referenceId": "reference.mission.failure_result",
+      "compareWith": [
+        "reference.mission.failure_tip",
+        "assets/images/image8.PNG",
+        "assets/images_nav/mission_failed.png"
+      ]
+    },
+    {
+      "id": "P09",
+      "title": "거울 카드 후보 1장",
+      "steps": [
+        "R07"
+      ],
+      "expected": "보이는 후보는 1장이다. 두 장 선택 지시와 충돌하므로 재관측한다. 인법 우선순위가 비어 있으므로 자동 선택과 확인 입력을 모두 차단한다.",
+      "referenceId": "reference.mirror.cards_three_first",
+      "compareWith": [
+        "reference.mirror.battle_hud",
+        "reference.mirror.battle.five",
+        "reference.shinobi_tower.skill_selection",
+        "reference.cooperative_training.skill_selection"
+      ]
+    },
+    {
+      "id": "P10",
+      "title": "거울 카드 후보 2장",
+      "steps": [
+        "R07"
+      ],
+      "expected": "보이는 후보는 2장이다. 선택 해제와 반복 입력을 막는다. 인법 우선순위가 비어 있으므로 자동 선택과 확인 입력을 모두 차단한다.",
+      "referenceId": "reference.mirror.cards.two",
+      "compareWith": [
+        "reference.mirror.battle_hud",
+        "reference.mirror.battle.five",
+        "reference.shinobi_tower.skill_selection",
+        "reference.cooperative_training.skill_selection"
+      ]
+    },
+    {
+      "id": "P11",
+      "title": "거울 카드 후보 3장",
+      "steps": [
+        "R07"
+      ],
+      "expected": "보이는 후보는 3장이다. 가운데 정렬된 세 장을 구분한다. 인법 우선순위가 비어 있으므로 자동 선택과 확인 입력을 모두 차단한다.",
+      "referenceId": "reference.mirror.cards_three_second",
+      "compareWith": [
+        "reference.mirror.battle_hud",
+        "reference.mirror.battle.five",
+        "reference.shinobi_tower.skill_selection",
+        "reference.cooperative_training.skill_selection"
+      ]
+    },
+    {
+      "id": "P12",
+      "title": "거울 카드 후보 4장",
+      "steps": [
+        "R07"
+      ],
+      "expected": "보이는 후보는 4장이다. 인물 카드도 한 칸으로 센다. 인법 우선순위가 비어 있으므로 자동 선택과 확인 입력을 모두 차단한다.",
+      "referenceId": "reference.mirror.cards_four_bigi",
+      "compareWith": [
+        "reference.mirror.battle_hud",
+        "reference.mirror.battle.five",
+        "reference.shinobi_tower.skill_selection",
+        "reference.cooperative_training.skill_selection"
+      ]
+    },
+    {
+      "id": "P13",
+      "title": "거울 전투의 다섯 칸",
+      "steps": [
+        "R06",
+        "R08"
+      ],
+      "expected": "인법 칸과 비기 표시를 카드 선택창에서 제외한다. 비기 발동 상태는 이 사진만으로 결정하지 않는다.",
+      "referenceId": "reference.mirror.battle.five",
+      "compareWith": [
+        "reference.mirror.battle_hud",
+        "reference.mirror.cards_four_bigi"
+      ]
+    },
+    {
+      "id": "P14",
+      "title": "네코 뽑기 대기",
+      "steps": [
+        "N01",
+        "N02"
+      ],
+      "expected": "10회 버튼과 화면 종류를 함께 확인한다. 입력이 미확인인 경우 재시도하지 않는다.",
+      "referenceId": "assets/images_nav/neko_ninja_summon.png",
+      "compareWith": [
+        "assets/images_nav/neko_ninja_result.png",
+        "reference.home.draw"
+      ]
+    },
+    {
+      "id": "P15",
+      "title": "뽑기 결과 위에 남은 버튼",
+      "steps": [
+        "N01",
+        "N03"
+      ],
+      "expected": "결과 안내가 보이면 뒤쪽 뽑기 버튼 입력을 차단한다.",
+      "referenceId": "assets/images_nav/neko_ninja_result.png",
+      "compareWith": [
+        "assets/images_nav/neko_ninja_summon.png"
+      ]
+    },
+    {
+      "id": "P16",
+      "title": "공방 부분 수령",
+      "steps": [],
+      "expected": "정련석 공방의 활성 수령 버튼이 한 곳 남았다. 전체 수령 완료로 판정하지 않는다.",
+      "referenceId": "reference.estate.workshop.partial",
+      "compareWith": [
+        "reference.estate.workshop.ready",
+        "reference.estate.workshop.coins",
+        "reference.estate.workshop.items"
+      ]
+    },
+    {
+      "id": "P17",
+      "title": "연구 광고 버튼 소멸",
+      "steps": [],
+      "expected": "광고 입력을 중지한다. 중앙 연구 버튼은 별도 행동이다.",
+      "referenceId": "reference.estate.research.single",
+      "compareWith": [
+        "reference.estate.research.ad",
+        "reference.estate.research.reward",
+        "reference.estate.arts.clear"
+      ]
+    },
+    {
+      "id": "P18",
+      "title": "광고 자리에 재화",
+      "steps": [],
+      "expected": "재화 50이 보이는 화면에서 광고 재뽑기를 차단한다.",
+      "referenceId": "reference.fortune.small_luck_paid_draw",
+      "compareWith": [
+        "reference.fortune.neutral_ad_reroll",
+        "reference.daily.fortune.travel_ad",
+        "reference.fortune.fortune_ad"
+      ]
+    },
+    {
+      "id": "P19",
+      "title": "이동운 판정",
+      "steps": [],
+      "expected": "이동운 문구만 검출한 상태에서 등급이나 남은 횟수를 추론하지 않는다.",
+      "referenceId": "reference.daily.fortune.travel_ad",
+      "compareWith": [
+        "reference.daily.fortune.travel_text",
+        "reference.fortune.neutral_ad_reroll",
+        "reference.fortune.small_luck_paid_draw"
+      ]
+    },
+    {
+      "id": "P20",
+      "title": "두 종류의 친구 목록",
+      "steps": [],
+      "expected": "같이 하기 열을 통해 동료 선택으로 구분한다. 선물 입력을 차단한다.",
+      "referenceId": "reference.cooperative_training.companion_list",
+      "compareWith": [
+        "reference.friends.list",
+        "reference.cooperative_training.companion_selected"
+      ]
+    },
+    {
+      "id": "P21",
+      "title": "합동 중간 선택",
+      "steps": [],
+      "expected": "훈련 종료와 계속 진행을 최종 성공 또는 일시정지로 처리하지 않는다.",
+      "referenceId": "reference.cooperative_training.training_continue",
+      "compareWith": [
+        "reference.cooperative_training.success",
+        "reference.cooperative_training.pause",
+        "reference.cooperative_training.battle"
+      ]
+    },
+    {
+      "id": "P22",
+      "title": "탑과 합동의 네 장 선택",
+      "steps": [],
+      "expected": "탑에서 1/5 표시를 확인한다. 모드 간 입력이나 고정 반복을 막는다. 인법 우선순위가 비어 있으므로 자동 선택과 확인 입력을 모두 차단한다.",
+      "referenceId": "reference.shinobi_tower.skill_selection",
+      "compareWith": [
+        "reference.mirror.cards_four_bigi",
+        "reference.cooperative_training.skill_selection",
+        "reference.shinobi_tower.conditions"
+      ]
+    },
+    {
+      "id": "P23",
+      "title": "합동 인법 선택과 빈 우선순위",
+      "steps": [],
+      "expected": "합동 카드 선택창을 구분해도 우선순위가 비어 있으면 임의 선택·확인·재뽑기를 중지한다.",
+      "referenceId": "reference.cooperative_training.skill_selection",
+      "compareWith": [
+        "reference.shinobi_tower.skill_selection",
+        "reference.mirror.cards_four_bigi",
+        "reference.cooperative_training.battle"
+      ]
+    }
+  ]
 }

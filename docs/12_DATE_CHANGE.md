@@ -5,8 +5,8 @@
 ## 원본 소스/자산 근거
 
 - `run_gui.py`: `handle_date_changed_popup` 7532~7587, `wait_for_home_refresh_after_date_change` 7588~7668, `apply_weekday_mirror_schedule` 1430~1454.
-- `assets/images_nav/date_changed.png`: 날짜 변경 팝업 이미지, 원본 후보 임계값 **0.78**.
-- `assets/images_nav/date_change_followup_close.png`: 후속 일일 팝업 닫기, 원본 후보 임계값 **0.82**.
+- 날짜 변경 공지와 후속 닫기 자료가 없어 두 동작 모두 비활성이다. 아래 수치는 구버전 후보로만 남긴다.
+- 원본 후보 임계값은 공지 0.78, 후속 닫기 0.82다.
 - 확인 버튼 좌표 480x1320 기준 **(240,769)**. 후속 닫기 기준 **(440,49)**, 위치 허용 ±(20,20). 실제 게임 해상도에 맞춰 정규화.
 - 게임 날짜는 Windows 로컬 시각 기준 `현재 시각 - 4시간`의 날짜. 요일은 Python weekday와 동일하게 **월요일=0 … 일요일=6**를 `mirror.weekdaySchedule`에서 조회한다.
 - 원본의 날짜 팝업 중복 클릭 방지 2초, 홈 확인 연속 2회, 원본 홈 대기 한도 60초를 설계 후보로 유지.

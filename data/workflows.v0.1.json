@@ -111,9 +111,11 @@
           "mission_three_card_layout",
           "extreme_acquired_layout"
         ],
-        "action": "select_mission_skill",
+        "action": "registered_priority_only",
         "next": "M08",
-        "source": "select_left_mission_skill:10492-10553"
+        "source": "select_left_mission_skill:10492-10553",
+        "onEmpty": "NeedsUserAction",
+        "onNoMatch": "NeedsUserAction"
       },
       {
         "id": "M08",
@@ -149,9 +151,11 @@
           "reroll",
           "card_layout"
         ],
-        "action": "priority_match_then_reroll_or_left",
+        "action": "registered_priority_only",
         "next": "M08",
-        "source": "select_mission_skill:10250-10490"
+        "source": "select_mission_skill:10250-10490",
+        "onEmpty": "NeedsUserAction",
+        "onNoMatch": "NeedsUserAction"
       },
       {
         "id": "M11",
@@ -220,7 +224,6 @@
       "optInBySetting": "mission.doubleReward.enabled",
       "defaultEnabled": true,
       "sourceFunction": "click_mission_success_confirmation",
-      "image": "assets/images_nav/mission_double_reward.png",
       "referenceResolution": [
         480,
         1320
@@ -251,8 +254,12 @@
       ],
       "whenButtonAbsent": "tap_regular_mission_clear_without_extra_wait",
       "whenTimeout": "NeedsUserAction_no_automatic_reclick",
-      "rewardGranted": "not_proven_by_button_click_or_return_to_success"
-    }
+      "rewardGranted": "not_proven_by_button_click_or_return_to_success",
+      "enabled": false,
+      "unavailableOutcome": "NeedsUserAction"
+    },
+    "enabled": false,
+    "unavailableOutcome": "NeedsUserAction"
   },
   "mirror": {
     "entrySequence": [
@@ -510,13 +517,15 @@
         "id": "R07",
         "label": "Select mirror cards",
         "evidence": [
-          "image5",
+          "unverified_card_confirmation",
           "mirror_card_layout_4_3_2_1"
         ],
-        "action": "choose_2_or_1_then_confirm",
+        "action": "require_registered_priorities_before_selection",
         "next": "R06",
         "source": "step5_6_loop:12430-12675",
-        "notes": "prefer special card; stable 2 frames"
+        "notes": "registered priorities only; stable 2 frames",
+        "onEmpty": "NeedsUserAction",
+        "onNoMatch": "NeedsUserAction"
       },
       {
         "id": "R08",
@@ -533,8 +542,8 @@
         "id": "R09",
         "label": "Mirror failed",
         "evidence": [
-          "image8",
-          "image9"
+          "unverified_mirror_failure",
+          "unverified_failure_confirmation"
         ],
         "action": "dismiss_failed_then_step4_retry_entry",
         "next": "R06",
@@ -545,13 +554,13 @@
         "id": "R10",
         "label": "Mirror complete candidate",
         "evidence": [
-          "image6",
+          "unverified_mirror_completion",
           "ADDITIONAL_VERIFIED_COMPLETE_EVIDENCE"
         ],
         "action": "confirm_complete_then_wait_next_floor",
         "next": "R11",
         "source": "step5_6_loop:12455-12485",
-        "notes": "unverified image6; do not execute without additional validated screen cue"
+        "notes": "completion evidence unavailable; no automatic input"
       },
       {
         "id": "R11",
@@ -574,7 +583,9 @@
         "source": "step5_6_loop:12256-12330",
         "notes": "P1 explicit user selection only"
       }
-    ]
+    ],
+    "enabled": false,
+    "unavailableOutcome": "NeedsUserAction"
   },
   "nekoNinja": {
     "entryAssumption": "user_opens_neko_ninja_summon_screen_before_start",
@@ -601,7 +612,7 @@
     ],
     "roiDetection": {
       "summonPage": {
-        "file": "assets/images_nav/neko_ninja_summon.png",
+        "file": "assets/뽑기/전체화면/네코_닌자_뽑기.png",
         "rois480": [
           [
             34,
@@ -627,7 +638,7 @@
         "aggregate": "minimum"
       },
       "result": {
-        "file": "assets/images_nav/neko_ninja_result.png",
+        "file": "assets/뽑기/전체화면/네코_닌자_10회_결과.png",
         "rois480": [
           [
             34,
@@ -682,7 +693,9 @@
     ],
     "defaultCapturePolicy": "3s_wait_with_500ms_post_tap_first_verify_not_legacy_50ms_continuous_poll",
     "stop": "manual_stop_at_any_step",
-    "currencyUsage": "10_pulls_consume_game_currency;explicit_mode_selection_required"
+    "currencyUsage": "10_pulls_consume_game_currency;explicit_mode_selection_required",
+    "enabled": false,
+    "unavailableOutcome": "NeedsUserAction"
   },
   "globalInterrupts": {
     "priorityOrder": [
@@ -695,7 +708,6 @@
     "processing": "same_captured_frame_without_recapture",
     "dateChange": {
       "id": "D01-D07",
-      "asset": "assets/images_nav/date_changed.png",
       "resumePolicy": {
         "mission": "home_then_mission_flow",
         "mirror": "recompute_04h_schedule_then_home_then_mirror_flow",
@@ -732,7 +744,9 @@
           "id": "D07",
           "action": "resume previous game mode from home using refreshed schedule"
         }
-      ]
+      ],
+      "enabled": false,
+      "unavailableOutcome": "NeedsUserAction"
     },
     "events": {
       "extensionPoints": [

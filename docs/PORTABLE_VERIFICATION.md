@@ -1,5 +1,65 @@
 # Windows x64 포터블 배포 검증 기록
 
+아래는 과거 검증 기록입니다. 현재 이미지와 검증 기준은 [v3 대응표](IMAGE_ASSET_MAPPING.md)를 참조하세요.
+
+## 2026-11-12 — 기능별 한글 이미지 통합
+
+[전체 파일 트리·114개 매핑표](IMAGE_ASSET_MAPPING.md)에 따라 기존 에셋과 새 사진을 기능별로 통합했습니다. 기존 실제 파일은 템플릿 79 + 참조 5 = **84개**, 새 ZIP은 PNG **30개**이며 실제 통합 이미지 총수는 **114개**입니다. 기존 미배포 항목 2개는 파일 수에 포함하지 않고 카탈로그에만 남겼습니다. ZIP의 텍스트 메모 1개는 이미지/게임 진행 지시로 사용하지 않았습니다.
+
+| 검증 | 결과 |
+|---|---|
+| 원본 ZIP·이미지 SHA-256 / 전체 경로·ID·CSV·카탈로그 | 통과, 누락 0 / 경로 충돌 0 / 실제 PNG 114개 모두 등록 |
+| 원본 바이트 / 우선순위 | 기존 84개와 사진 30개 바이트 동일, 인법 46개 숫자 접두사 보존 |
+| 중복 | 의도적 하위/상위 16쌍을 감사 데이터에 기록하고 각 맥락 유지, 고유 해시 98개 |
+| 매칭 등록 | **79개 유지**, 전체화면 참조 **35개**는 자동 매칭 제외 |
+| 전체 clean / restore / Release build | 성공, 경고 0 / 오류 0; 최초 제한 네트워크 복원 실패 후 네트워크 허용 환경에서 실제 복원 성공 |
+| 전체 테스트 | **172 통과 / 0 실패 / 0 건너뜀** (Domain 8, Application 26, Features 2, Integration 136) |
+| 추가 검증 | 한글 경로/안정 ID로 동일 픽셀 인식, ID 중복 거부, ZIP 한글 PNG 추출/해시, 경로 교체·롤백·개인 파일 충돌 보호 |
+| 게시 EXE 및 이동·압축 해제 EXE | 로컬 .NET 10.0.15 / X64 / OpenCV 로딩, PNG 디코딩·합성 ROI score 1.0 |
+| 실제 WPF 진단 | 일반·한글/공백/특수문자 이동 경로 모두 목록 79개, `홈 / 버튼 / 임무.png` 실제 텍스트 표시/선택, 장치 미선택, 번들 ADB 절대 경로 확인 |
+| 실제 구버전 도우미 | 공개 RC.4의 도우미로 경로 변경 실패 시 구 경로 복원, 이후 정상 설치 및 개인 파일 보존 통과 |
+| 명세 / actionlint / 공백 | 통과; CI의 기존 명세 검증 단계에서 새 `validate_assets.py`도 실행 |
+
+최종 전체 테스트 TRX는 `artifacts/korean-assets/final-tests/`에 있습니다. 원본 워크플로를 전후 매핑으로 경로만 치환한 결과가 현재 워크플로와 같음을 대조했고, 기본 설정·임계값·캡처/입력 어댑터·3초/500ms 정책·비전 알고리즘·읽기 전용 v2.0.6 자료·기존 기능 모듈이 변경되지 않았음을 확인했습니다(`artifacts/korean-assets/invariants.json`).
+
+`image6.PNG`는 거울 완료 용도가 미확인이므로 `assets/거울/미확인/image6.PNG`로 위치만 이동하고 이름/ID는 유지했습니다. 비기 얼굴의 캐릭터 이름도 추측하지 않았습니다. 원래 미배포된 2개 화면의 픽셀은 제공되지 않아 복원하거나 새 이름을 붙이지 않았습니다. 네코저택 내부 화면은 확인된 자료가 없어 안내만 둡니다.
+
+### 포터블 결과
+
+```text
+artifacts/portable/20261112-224140-345/
+├── NyangShinobi-v0.1.0-dev.0.korean-assets-win-x64/
+│   ├── 냥냥시노비 실행.cmd
+│   ├── 사용 설명서.txt
+│   └── app/
+│       ├── assets/  # 기능별 한글 이미지 114개
+│       └── data/    # manifest, catalog, 전후 경로 매핑 포함
+├── NyangShinobi-v0.1.0-dev.0.korean-assets-win-x64.zip
+├── portable-check.json / zip-check.json
+├── wpf-ui-check.json / zip-wpf-ui-check.json
+└── 다른 경로 & ZIP 이동 (검증)!/압축 해제/...
+```
+
+ZIP **134,068,868 bytes**, SHA-256: `7B9F8508B8B0D44B2F08EB580EDEB9767D4E3487387FCCC991CA7237E226FD7E`. 게시 폴더·압축 해제본·마이그레이션 완료 복사본에도 `python tools/validate_assets.py --root <app>` 검사를 각각 통과했습니다. UI 자동화에서 WPF 항목의 기본 record 설명과 실제 표시 텍스트가 다른 것을 확인해, 검사는 렌더링된 한글 텍스트를 선택하도록 구성했습니다.
+
+### 이전 배포와 실제 설치·롤백
+
+실제 [RC.4 Actions](https://github.com/Blooming2081/NyangShinobi_macro/actions/runs/43202777553)의 build/release 성공을 확인했습니다. [RC.4 Pre-release](https://github.com/Blooming2081/NyangShinobi_macro/releases/tag/v0.1.0-rc.4)의 ZIP과 SHA를 다운로드했고 해시는 `E10BEBB10EB56A4BECEEA74A3D4B4F933F4B3A00FFC66B3465BB8680A0544209`였습니다. 구 ZIP 내부 커밋은 `5ac1e774d3ac2cebcf3f44e715f53a15f67349c8`, 버전 rc.4, schema 2, 원래 에셋 84/템플릿 79, 전체 관리 파일 516개가 일치했습니다. 다운로드·검사 사본은 `artifacts/release-verification/20261112-224250-630/`에 있습니다.
+
+이 공개 배포본을 `-PreviousPublishedFolder`로 전달해 **원본을 덮어쓰지 않는 격리 복사본**에서 검증했습니다. 테스트 전용 버전을 rc.9001/9002/9003으로 바꾸었으며 실제 Release로 게시한 버전이 아닙니다.
+
+1. 옛 실행 파일의 도우미로 새 한글 경로 + 손상 EXE 설치를 시도해 실행 실패를 유도하고, 옛 영문 경로·옛 manifest·옛 실행 파일을 복원한 뒤 옛 EXE 자가 검사 통과.
+2. 같은 옛 도우미로 정상 새 패키지를 설치하고, 새 EXE의 시작 응답·114개 이미지 무결성·템플릿 79/PNG 인식 확인. 이전 관리 파일 목록에서 제거된 영문 경로가 남지 않음을 확인.
+3. 새 도우미의 후속 손상 패키지 설치도 롤백하고 바깥/안쪽 개인 설정 및 스크린샷 보존 확인.
+
+결과는 `artifacts/update-install/20261112-224630-431/report.json`이며 `AssetPathMigrationVerified`, `PreviousHelperRollbackVerified`, `PersonalDataPreserved`가 모두 true입니다. app/ schema 2 사이의 경로 변경은 기존 관리 파일 교체/백업 규칙으로 지원하므로 별도 강제 마이그레이션 코드를 추가하지 않았습니다. 새 경로의 개인 파일 충돌과 기존 관리 파일 변조는 중단하며, **평면 schema 1→app/ schema 2의 자동 전환 차단은 계속 유지**합니다.
+
+### 범위와 남은 검증
+
+생성: 기능별 이미지 폴더, `data/asset_path_map.v0.1.json`, `docs/IMAGE_ASSET_MAPPING.md`, `tools/validate_assets.py`. 수정: manifest/CSV/catalog/workflow의 경로, 템플릿 메타데이터·진단 표시·배포 자가 검사, 대응 테스트/배포 검사 도구, README·AGENTS 및 관련 설계/안내 문서입니다. `TemplateId`는 유지하고 `AssetPath`와 `DisplayName`을 분리했으며 원본 이미지 바이너리는 수정하지 않았습니다.
+
+이번 **이미지 통합 변경 자체를 GitHub에 Push하거나 새 Release로 게시하지 않았습니다.** 위 Actions 성공은 다운로드한 이전 RC.4의 결과입니다. 현재 변경은 로컬 전체 빌드/테스트·동일 배포 스크립트·워크플로 정적 검사를 통과했으며, 최신 변경의 원격 Actions 실행·깨끗한 새 Windows PC·실제 MuMu/BlueStacks 게임 화면 정확도 및 사용자 GUI에서 다운로드부터 설치하는 전 과정은 별도 검증 항목입니다. Task 03 게임 진행은 구현하거나 변경하지 않았습니다.
+
 ## 2026-11-12 — RC.4: 캡처 비교 기능 제거 / Task 03 이전 기준점
 
 개발자 진단의 캡처 비교 하위 탭·버튼·통계/결과 표, 전용 실행기·RAW 변환기·결과 모델과 37개 전용 테스트 및 사용 안내를 제거했습니다. 스크린샷은 하위 탭 없이 기존 미리보기에 표시합니다. 유지할 PNG 진단의 직렬화/취소 검증은 PNG 요청 두 개를 사용하는 공통 테스트 1개로 남겼습니다.

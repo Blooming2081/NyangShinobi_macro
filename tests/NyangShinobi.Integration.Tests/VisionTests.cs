@@ -187,11 +187,69 @@ public sealed class VisionTests
     }
 
     [Fact]
+    public async Task CatalogCannotReactivateRemovedId()
+    {
+        using var fixture = new Fixture();
+        var catalog = Path.Combine(fixture.Root, "data", "screen_catalog.v0.1.json");
+        var entry = new { path = "assets/test.png", templateId = "retired", matchingTemplate = true };
+        await File.WriteAllTextAsync(catalog, JsonSerializer.Serialize(new { screenElements = new[] { entry } }), Token);
+        await Assert.ThrowsAsync<InvalidDataException>(() => fixture.Repository.InitializeAsync(Token));
+        Assert.Equal(0, fixture.Repository.LoadedTemplateCount);
+    }
+
+    [Fact]
     public async Task AllRepositoryAssetsPassInitialManifestAndDecodeValidation()
     {
         using var repository = new TemplateRepository(AppContext.BaseDirectory, new VisionOptions());
         await repository.InitializeAsync(Token);
-        Assert.Equal(79, repository.LoadedTemplateCount); // required 82 중 전체 화면 참조 3개 제외
+        using var manifest = JsonDocument.Parse(await File.ReadAllBytesAsync(
+            Path.Combine(AppContext.BaseDirectory, "data", "asset_manifest.v0.1.json"), Token));
+        var active = manifest.RootElement.GetProperty("assets").EnumerateArray()
+            .Where(a => a.GetProperty("matchingTemplate").GetBoolean()).ToArray();
+        var descriptors = await repository.GetDescriptorsAsync(Token);
+        Assert.NotEmpty(active);
+        Assert.Equal(active.Select(a => a.GetProperty("templateId").GetString()).Order(),
+            descriptors.Select(d => d.TemplateId).Order());
+        Assert.DoesNotContain(descriptors, item => item.TemplateId == "assets/images_nav/mission.png");
+        Assert.All(active, item => Assert.NotEqual("full_screen_reference", item.GetProperty("role").GetString()));
+        Assert.All(descriptors, item => Assert.True(File.Exists(Path.Combine(AppContext.BaseDirectory, item.AssetPath))));
+        Assert.DoesNotContain(descriptors, item => item.TemplateId.StartsWith("reference.", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public async Task StableIdentityFindsUnchangedPixelsAtAKoreanFilePath()
+    {
+        using var fixture = new Fixture();
+        var original = Path.Combine(fixture.Root, "assets", "test.png");
+        var bytes = await File.ReadAllBytesAsync(original, Token);
+        const string assetPath = "assets/임무/버튼/시험.png";
+        var target = Path.Combine(fixture.Root, assetPath);
+        Directory.CreateDirectory(Path.GetDirectoryName(target)!);
+        File.Move(original, target);
+        var entry = new { path = assetPath, templateId = "stable-test", displayName = "임무 / 버튼 / 시험.png",
+            status = "required", included = true, matchingTemplate = true, sizeBytes = bytes.Length,
+            sha256 = Convert.ToHexString(SHA256.HashData(bytes)), screenId = "test_target", role = "button" };
+        await File.WriteAllTextAsync(Path.Combine(fixture.Root, "data", "asset_manifest.v0.1.json"), JsonSerializer.Serialize(new { assets = new[] { entry } }), Token);
+        fixture.WriteCatalog(assetPath);
+        var descriptor = Assert.Single(await fixture.Repository.GetDescriptorsAsync(Token));
+        Assert.Equal("stable-test", descriptor.TemplateId); Assert.Equal(assetPath, descriptor.AssetPath);
+        var result = await fixture.Engine.DetectAsync(fixture.Frame(), Request with { TemplateId = descriptor.TemplateId }, Token);
+        Assert.Equal(ScreenCertainty.Detected, result.Certainty);
+        Assert.Equal("stable-test", Assert.Single(result.Evidence).TemplateId);
+    }
+
+    [Fact]
+    public async Task DuplicateStableIdentitiesCannotAliasTwoFiles()
+    {
+        using var fixture = new Fixture(duplicate: true);
+        var original = Path.Combine(fixture.Root, "assets", "test.png");
+        var bytes = await File.ReadAllBytesAsync(original, Token);
+        var entries = new[] { "assets/test.png", "assets/second.png" }.Select(path => new
+        { path, templateId = "same-id", status = "required", included = true, sizeBytes = bytes.Length,
+            sha256 = Convert.ToHexString(SHA256.HashData(bytes)), screenId = "test_target", role = "button" });
+        await File.WriteAllTextAsync(Path.Combine(fixture.Root, "data", "asset_manifest.v0.1.json"), JsonSerializer.Serialize(new { assets = entries }), Token);
+        await Assert.ThrowsAsync<InvalidDataException>(() => fixture.Repository.InitializeAsync(Token));
+        Assert.Equal(0, fixture.Repository.LoadedTemplateCount);
     }
 
     private sealed class PngAdb(byte[] png) : IAdbCommandRunner
@@ -228,7 +286,10 @@ public sealed class VisionTests
             File.WriteAllBytes(Path.Combine(Root, "assets", "test.png"), png);
             if (duplicate) File.WriteAllBytes(Path.Combine(Root, "assets", "second.png"), png);
             WriteManifest("assets/test.png");
-            WriteCatalog("assets/test.png");
+            if (duplicate)
+                File.WriteAllText(Path.Combine(Root, "data", "screen_catalog.v0.1.json"),
+                    JsonSerializer.Serialize(new { screenElements = new[] { new { path = "assets/test.png" }, new { path = "assets/second.png" } } }));
+            else WriteCatalog("assets/test.png");
             Repository = new TemplateRepository(Root, Options);
             Engine = new OpenCvVisionEngine(Repository, Options);
         }

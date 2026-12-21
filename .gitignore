@@ -31,3 +31,6 @@ __pycache__/
 *.py[cod]
 .DS_Store
 Thumbs.db
+
+# Local replacement package with player screenshots
+/냥노비_전면교체_v3.zip

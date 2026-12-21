@@ -37,6 +37,8 @@ public sealed class PortableLayoutTests
             Assert.Equal("app/install-manifest.json", PortableLayout.ManifestRelativePath(output));
             Assert.False(File.Exists(Path.Combine(output, InstallManifest.FileName))); // 구형 파서는 교체 전 거부한다.
             Assert.Contains(InstallManifest.Read(output).Files, file => file.Path == PortableLayout.Launcher);
+            Assert.Equal(await File.ReadAllBytesAsync(Path.Combine(AppContext.BaseDirectory, "assets", "홈", "버튼", "임무.png"), Token),
+                await File.ReadAllBytesAsync(Path.Combine(output, "app", "assets", "홈", "버튼", "임무.png"), Token));
         }
     }
 
@@ -123,5 +125,52 @@ public sealed class PortableLayoutTests
         var plan = new UpdatePlan(1, root, Path.Combine(PortableLayout.UpdateDirectory(root), nonce), "0.1.0-rc.2", parent.Id, parent.StartTime.ToUniversalTime().Ticks, nonce);
         UpdateTestData.WriteInstallation(plan.PackageRoot, plan.ExpectedVersion, true, nested: nextNested);
         return plan;
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task OwnedAssetRenamingInstallsOrRestoresOriginalPathsWithoutTouchingPersonalFiles(bool failRestart)
+    {
+        var plan = Plan(true, true);
+        const string oldPath = "app/assets/images_nav/mission.png";
+        const string newPath = "app/assets/홈/버튼/임무.png";
+        var originalBytes = new byte[] { 3, 7, 11, 255 };
+        var oldFile = UpdateFiles.InRoot(plan.TargetRoot, oldPath);
+        var newFile = UpdateFiles.InRoot(plan.PackageRoot, newPath);
+        Directory.CreateDirectory(Path.GetDirectoryName(oldFile)!);
+        Directory.CreateDirectory(Path.GetDirectoryName(newFile)!);
+        await File.WriteAllBytesAsync(oldFile, originalBytes, Token);
+        await File.WriteAllBytesAsync(newFile, originalBytes, Token);
+        UpdateTestData.WriteManifest(plan.TargetRoot);
+        UpdateTestData.WriteManifest(plan.PackageRoot);
+        var personal = UpdateFiles.InRoot(plan.TargetRoot, "app/assets/개인/스크린샷.png");
+        Directory.CreateDirectory(Path.GetDirectoryName(personal)!);
+        await File.WriteAllTextAsync(personal, "preserve-personal", Token);
+        var result = await UpdateInstaller.InstallAsync(plan,
+            _ => failRestart ? throw new IOException("renamed package restart fixture") : Task.CompletedTask, Token);
+        Assert.Equal(!failRestart, result.Success); Assert.Equal(failRestart, result.RolledBack);
+        Assert.Equal(failRestart, File.Exists(oldFile));
+        Assert.Equal(!failRestart, File.Exists(UpdateFiles.InRoot(plan.TargetRoot, newPath)));
+        Assert.Equal(originalBytes, await File.ReadAllBytesAsync(UpdateFiles.InRoot(plan.TargetRoot, failRestart ? oldPath : newPath), Token));
+        Assert.Equal(originalBytes, await File.ReadAllBytesAsync(UpdateFiles.InRoot(plan.BackupRoot, oldPath), Token));
+        Assert.Equal("preserve-personal", await File.ReadAllTextAsync(personal, Token));
+    }
+
+    [Fact]
+    public async Task NewKoreanAssetPathCannotOverwriteAnUnmanagedPersonalFile()
+    {
+        var plan = Plan(true, true);
+        const string relative = "app/assets/홈/버튼/임무.png";
+        var incoming = UpdateFiles.InRoot(plan.PackageRoot, relative);
+        Directory.CreateDirectory(Path.GetDirectoryName(incoming)!);
+        await File.WriteAllTextAsync(incoming, "incoming", Token);
+        UpdateTestData.WriteManifest(plan.PackageRoot);
+        var personal = UpdateFiles.InRoot(plan.TargetRoot, relative);
+        Directory.CreateDirectory(Path.GetDirectoryName(personal)!);
+        await File.WriteAllTextAsync(personal, "personal", Token);
+        await Assert.ThrowsAsync<IOException>(() => UpdateInstaller.InstallAsync(plan, _ => Task.CompletedTask, Token));
+        Assert.False(Directory.Exists(plan.BackupRoot));
+        Assert.Equal("personal", await File.ReadAllTextAsync(personal, Token));
     }
 }

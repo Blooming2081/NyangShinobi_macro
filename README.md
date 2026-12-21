@@ -4,6 +4,8 @@ Windows x64 · C# · .NET 10 · WPF 신규 개발 프로젝트입니다. 현재 
 
 7개 본체 프로젝트와 4개 xUnit 테스트 프로젝트가 `NyangShinobi.slnx`에 포함됩니다. 설계의 최종 권위는 [아키텍처](docs/10_ARCHITECTURE.md)와 [프로젝트 참조 명세](data/architecture.v0.1.json)입니다.
 
+**[v3 게임 이미지](docs/IMAGE_ASSET_MAPPING.md)** 65장 중 매칭 8장, 미검증 부분 후보 13장, 전체 화면 참조 44장입니다. 하위·상위·극의 인법 목록은 비어 있습니다. 실명이나 닉네임이 보일 수 있으므로 원본과 포터블 ZIP은 공개 전 확인이 필요합니다.
+
 **사용자 PC 실행:** Windows x64 [포터블 배포 안내](docs/PORTABLE_DISTRIBUTION.md)와 [실제 배포 검증 기록](docs/PORTABLE_VERIFICATION.md)을 참조하세요. ZIP 전체를 새 폴더에 풀고 최상위 `냥냥시노비 실행.cmd`를 실행합니다. 내부 런타임·EXE는 `app/`에 있으며 .NET SDK/Runtime은 별도 설치하지 않습니다. 구형 평면 배포에는 덮어쓰지 않습니다. 아래 SDK 명령은 개발 PC용입니다.
 
 개발·Codex 작업은 [통합 시작 안내](docs/START_HERE.md)와 [AGENTS.md](AGENTS.md)를 먼저 읽습니다. 기존 루트의 시작 안내 두 문서는 통합했으며, 과거 설계 변경 이력은 [docs/changelog/](docs/changelog/)로 옮겼습니다.
@@ -107,6 +109,6 @@ $env:DOTNET_GENERATE_ASPNET_CERTIFICATE = 'false'
 - 이벤트 핸들러는 기본 0개이며 `AddGameEventHandler<T>()`로 독립 등록할 수 있습니다. 예시 JSON을 로드하거나 활성화하지 않습니다.
 - **개발자 진단** 탭에서 ADB 경로 지정 → 장치 조회·직접 선택 → 메모리 스크린샷 → 에셋/ROI 선택·일치율 측정을 수행합니다. 캡처/디코딩/인식 시간과 해상도를 표시하며, PNG는 저장 버튼으로 경로를 확인했을 때만 저장합니다. 진단에는 터치·스와이프가 없습니다.
 
-UI 시작 버튼은 위 장치 API를 자동으로 호출하지 않습니다. 실제 사용에는 동봉 또는 사용자가 지정한 ADB 실행 파일과 명시적 serial, 장치 세션 scope와 취소 토큰이 필요합니다. 원본 v2.0.6 흐름 및 에셋은 변경하지 않았습니다.
+UI 시작 버튼은 위 장치 API를 자동으로 호출하지 않습니다. 실제 사용에는 동봉 또는 사용자가 지정한 ADB 실행 파일과 명시적 serial, 장치 세션 scope와 취소 토큰이 필요합니다. v2.0.6은 흐름 참조용이며, 이미지는 v3 자료로 전면 교체했습니다.
 
 수동 실기 확인 방법은 [개발자 진단 안내](docs/TASK02_DIAGNOSTICS.md), 기반 API는 [Task 02 결과](docs/TASK02_CAPTURE_VISION.md), 초기 골격 기록은 [Task 01 결과](docs/TASK01_FOUNDATION.md)를 참조하세요. 임무·거울 진행, 날짜 팝업/광고/뽑기/이벤트 실행은 후속 Task이며 Task 03은 아직 시작하지 않았습니다. 실제 앱플레이어의 성능·정확도는 미검증입니다.

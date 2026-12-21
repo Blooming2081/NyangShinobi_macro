@@ -5,6 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 from collections import Counter
+from validate_assets import validate as validate_assets
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -38,11 +39,8 @@ def main() -> int:
         problems.append('screen_catalog contains assets missing from manifest')
     if manifest.get('counts') != dict(Counter(e['status'] for e in manifest.get('assets',[]))):
         problems.append('manifest count inconsistent')
-    for key in ['date_changed.png','date_change_followup_close.png']:
-        asset = f'assets/images_nav/{key}'
-        if not (ROOT/asset).is_file(): problems.append(f'date asset missing: {asset}')
-        if not any(e.get('path')==asset and e.get('status')=='required' for e in manifest.get('assets',[])):
-            problems.append(f'date asset not marked required: {asset}')
+    asset_problems, _ = validate_assets(ROOT)
+    problems.extend(asset_problems)
     if settings.get('appVersion') not in ('0.1.0','v0.1'):
         problems.append('settings version is not v0.1')
     if not settings.get('dateChange',{}).get('enabled'):

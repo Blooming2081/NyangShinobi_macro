@@ -1,11 +1,15 @@
 #requires -Version 5.1
 [CmdletBinding()]
-param([Parameter(Mandatory = $true)][string]$PublishedFolder)
+param(
+    [Parameter(Mandatory = $true)][string]$PublishedFolder,
+    [string]$PreviousPublishedFolder
+)
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 $repoRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $sourceRoot = [IO.Path]::GetFullPath($PublishedFolder).TrimEnd([IO.Path]::DirectorySeparatorChar)
+$previousRoot = if ($PreviousPublishedFolder) { [IO.Path]::GetFullPath($PreviousPublishedFolder).TrimEnd([IO.Path]::DirectorySeparatorChar) } else { $sourceRoot }
 $resultRoot = Join-Path $repoRoot ('artifacts/update-install/' + (Get-Date -Format 'yyyyMMdd-HHmmss-fff'))
 $targetRoot = [IO.Path]::GetFullPath((Join-Path $resultRoot 'installation'))
 $allowedRoot = [IO.Path]::GetFullPath((Join-Path $repoRoot 'artifacts/update-install')) + [IO.Path]::DirectorySeparatorChar
@@ -116,12 +120,26 @@ function New-FixturePlan {
 
 # Verify the original published files before copying anything. The source is never replaced.
 [void](Invoke-App $sourceRoot '--verify-portable')
-Copy-Managed $sourceRoot $targetRoot
+if ($PreviousPublishedFolder) { [void](Invoke-App $previousRoot '--verify-portable') }
+Copy-Managed $previousRoot $targetRoot
 Set-FixtureVersion $targetRoot '0.1.0-rc.9001'
 [IO.File]::WriteAllText((Join-Path $targetRoot 'settings.v0.1.json'), 'personal settings preserved')
 [void][IO.Directory]::CreateDirectory((Join-Path $targetRoot 'screenshots'))
 [IO.File]::WriteAllText((Join-Path $targetRoot 'screenshots/personal.txt'), 'personal capture preserved')
 [IO.File]::WriteAllText((Join-Path (Get-AppFolder $targetRoot) 'personal-settings.json'), 'nested personal settings preserved')
+
+$personalAsset = Join-Path (Get-AppFolder $targetRoot) 'assets/personal-test.txt'
+[IO.File]::WriteAllText($personalAsset, 'unmanaged asset')
+$migrationRollback = $null
+if ($PreviousPublishedFolder) {
+    # Use the PREVIOUS version's own helper first. A failed renamed-path package must restore its old paths.
+    $migrationRollback = New-FixturePlan '0.1.0-rc.9002' -BreakExe
+    [void](Invoke-App $migrationRollback.Helper ('--update-helper "' + $migrationRollback.Path + '"') -ExpectedExit 1)
+    $migrationResult = Get-Content -LiteralPath (Join-Path $migrationRollback.Transaction 'result.json') -Encoding UTF8 -Raw | ConvertFrom-Json
+    if ($migrationResult.Success -or -not $migrationResult.RolledBack) { throw 'Previous helper failed to roll back asset path migration.' }
+    $oldVerification = (Invoke-App $targetRoot '--verify-portable').Output | ConvertFrom-Json
+    if ($oldVerification.Version -ne '0.1.0-rc.9001') { throw 'Old image layout/version was not restored.' }
+}
 
 $success = New-FixturePlan '0.1.0-rc.9002'
 [void](Invoke-App $success.Helper ('--update-helper "' + $success.Path + '"'))
@@ -129,6 +147,13 @@ $successResult = Get-Content -LiteralPath (Join-Path $success.Transaction 'resul
 if (-not $successResult.Success) { throw "Install/restart failed: $($successResult.Message)" }
 $installed = Get-Content -LiteralPath (Join-Path (Get-AppFolder $targetRoot) 'version.json') -Encoding UTF8 -Raw | ConvertFrom-Json
 if ($installed.Version -ne '0.1.0-rc.9002') { throw 'Installed metadata version mismatch.' }
+if ($PreviousPublishedFolder) {
+    $oldFiles = (Get-Content -LiteralPath (Join-Path (Get-AppFolder $previousRoot) 'install-manifest.json') -Encoding UTF8 -Raw | ConvertFrom-Json).Files.Path
+    $newFiles = (Get-Content -LiteralPath (Join-Path (Get-AppFolder $sourceRoot) 'install-manifest.json') -Encoding UTF8 -Raw | ConvertFrom-Json).Files.Path
+    foreach ($obsolete in $oldFiles) {
+        if ($obsolete -notin $newFiles -and (Test-Path -LiteralPath (Join-Path $targetRoot $obsolete) -PathType Leaf)) { throw "Obsolete managed path survived migration: $obsolete" }
+    }
+}
 
 $failure = New-FixturePlan '0.1.0-rc.9003' -BreakExe
 [void](Invoke-App $failure.Helper ('--update-helper "' + $failure.Path + '"') -ExpectedExit 1)
@@ -139,9 +164,13 @@ if ($verification.Version -ne '0.1.0-rc.9002') { throw 'Rollback did not restore
 if ([IO.File]::ReadAllText((Join-Path $targetRoot 'settings.v0.1.json')) -ne 'personal settings preserved' -or
     [IO.File]::ReadAllText((Join-Path $targetRoot 'screenshots/personal.txt')) -ne 'personal capture preserved' -or
     [IO.File]::ReadAllText((Join-Path (Get-AppFolder $targetRoot) 'personal-settings.json')) -ne 'nested personal settings preserved') { throw 'Personal data changed.' }
+if ([IO.File]::ReadAllText($personalAsset) -ne 'unmanaged asset') { throw 'Unmanaged asset changed.' }
 
 $report = [ordered]@{ Success = $true; RealHelperProcess = $true; HeadlessRestartVerified = $true;
     InvalidExeRollbackVerified = $true; PersonalDataPreserved = $true; SourceFolder = $sourceRoot; TargetFolder = $targetRoot;
-    SuccessTransaction = $success.Transaction; RollbackTransaction = $failure.Transaction }
+    SuccessTransaction = $success.Transaction; RollbackTransaction = $failure.Transaction;
+    PreviousSourceFolder = $previousRoot; AssetPathMigrationVerified = [bool]$PreviousPublishedFolder;
+    PreviousHelperRollbackVerified = [bool]$PreviousPublishedFolder;
+    MigrationRollbackTransaction = $(if ($migrationRollback) { $migrationRollback.Transaction } else { $null }) }
 $report | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $resultRoot 'report.json') -Encoding UTF8
 Write-Output "PASS: real portable helper install/restart, failed EXE rollback, personal data preservation. Report: $resultRoot/report.json"

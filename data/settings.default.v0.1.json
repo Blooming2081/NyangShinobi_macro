@@ -23,6 +23,11 @@
     "doubleReward": {
       "enabled": true,
       "returnTimeoutSeconds": 45
+    },
+    "skillPriorities": {
+      "lower": [],
+      "upper": [],
+      "extreme": []
     }
   },
   "mirror": {

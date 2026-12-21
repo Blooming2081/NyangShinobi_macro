@@ -13,7 +13,7 @@
 
 ## 권장 저장소 구조 (Task 01 골격 및 후속 Task 구현 계획)
 
-문서의 이동·통합만 반영했으며 프로젝트 경계와 후속 구현 계획은 유지한다. 아래 소스 트리에는 후속 Task에서 생성할 파일도 포함된다. 현재 구현 상태는 [Task 01 결과](TASK01_FOUNDATION.md)와 [Task 02 결과](TASK02_CAPTURE_VISION.md)를 참조한다.
+문서 이동·통합 및 기능별 한글 에셋 경로를 반영했으며 프로젝트 경계와 후속 구현 계획은 유지한다. 아래 소스 트리에는 후속 Task에서 생성할 파일도 포함된다. 현재 구현 상태는 [Task 01 결과](TASK01_FOUNDATION.md)와 [Task 02 결과](TASK02_CAPTURE_VISION.md)를 참조한다.
 
 ```text
 NyangShinobi/
@@ -49,10 +49,16 @@ NyangShinobi/
 │       ├── event.v0.1.schema.json
 │       └── example_limited_time_popup.disabled.json
 ├── assets/
-│   ├── images/                            # 거울 원본
-│   ├── images_nav/                        # 임무/거울/날짜/보상/네코 원본
-│   ├── skill_priority/                    # 우선순위
-│   ├── secret_skill/                      # 비기
+│   ├── 홈/                               # 버튼/전체화면
+│   ├── 임무/                             # 전체화면, 인법(하위·상위·극의) 미등록
+│   ├── 거울/                             # 속성 아이콘/전체화면
+│   ├── 시노비의탑/                       # 전체화면 참조
+│   ├── 합동강화/                         # 전체화면 참조
+│   ├── 네코저택/                         # 연구·공방 참조
+│   ├── 뽑기/                             # 전체화면 참조
+│   ├── 광고/                             # 별도 이미지 미등록
+│   ├── 공통/                             # 제목/아이콘/전체화면
+│   ├── 시노비패스/                       # 전체화면 참조
 │   └── events/<event_id>/                 # 향후 이벤트
 ├── src/
 │   ├── NyangShinobi.App/                  # WPF 진입점 (Composition Root)

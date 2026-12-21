@@ -105,7 +105,7 @@ public sealed class DiagnosticsViewModel : INotifyPropertyChanged
         token.ThrowIfCancellationRequested();
         Assets = assets;
         Changed(nameof(Assets));
-        Status = $"템플릿 {Assets.Count}개 · 검사할 에셋을 직접 선택하세요. 전체 화면 참조는 제외됩니다.";
+        Status = $"템플릿 {Assets.Count}개 · 검사할 에셋을 직접 선택하세요. 전체 화면과 미검증 후보는 제외됩니다.";
     });
 
     public Task CaptureAsync() => RunAsync(async token =>

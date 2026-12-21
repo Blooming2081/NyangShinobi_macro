@@ -43,7 +43,7 @@ public sealed class DiagnosticsTests
             await view.RefreshDevicesAsync();
             view.SelectedDevice = Assert.Single(view.Devices);
             await view.LoadAssetsAsync();
-            view.SelectedAsset = view.Assets.Single(asset => asset.TemplateId == "assets/images_nav/mission.png");
+            view.SelectedAsset = view.Assets.Single(asset => asset.TemplateId == "assets/images_nav/mission_success_title.png");
             await view.CaptureAsync();
             var preview = view.Preview;
             Assert.NotNull(preview);
@@ -129,7 +129,7 @@ public sealed class DiagnosticsTests
         await view.RefreshDevicesAsync();
         view.SelectedDevice = Assert.Single(view.Devices);
         await view.LoadAssetsAsync();
-        view.SelectedAsset = view.Assets.Single(asset => asset.TemplateId == "assets/images_nav/mission.png");
+        view.SelectedAsset = view.Assets.Single(asset => asset.TemplateId == "assets/images_nav/mission_success_title.png");
         await view.CaptureAsync();
         var preview = view.Preview;
         await view.MatchAsync();
@@ -220,7 +220,8 @@ public sealed class DiagnosticsTests
         public Fixture(string devices = "selected device")
         {
             engine = new OpenCvVisionEngine(repository, new VisionOptions());
-            using var template = Cv2.ImRead(Path.Combine(AppContext.BaseDirectory, "assets", "images_nav", "mission.png"));
+            using var template = Cv2.ImDecode(File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory,
+                "assets", "공통", "제목", "임무성공.png")), ImreadModes.Color);
             using var image = new Mat(1320, 480, MatType.CV_8UC3, new Scalar(15, 30, 45));
             using (var roi = new Mat(image, new Rect(20, 100, template.Width, template.Height))) template.CopyTo(roi);
             Cv2.ImEncode(".png", image, out var png);

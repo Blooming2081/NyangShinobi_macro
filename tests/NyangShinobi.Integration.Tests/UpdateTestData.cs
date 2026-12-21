@@ -38,7 +38,8 @@ internal static class UpdateTestData
     public static void WriteManifest(string root)
     {
         var files = Directory.EnumerateFiles(root, "*", SearchOption.AllDirectories)
-            .Where(path => Path.GetFileName(path) != InstallManifest.FileName)
+            .Where(path => Path.GetFileName(path) != InstallManifest.FileName &&
+                !Path.GetRelativePath(root, path).Split(Path.DirectorySeparatorChar).Contains(".updates", StringComparer.OrdinalIgnoreCase))
             .Select(path => new ManagedUpdateFile(Path.GetRelativePath(root, path).Replace('\\', '/'), new FileInfo(path).Length,
                 Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(path))))).ToArray();
         UpdateFiles.WriteJson(PortableLayout.ManifestPath(root), new InstallManifest(BuildMetadata.Read(root).SchemaVersion, BuildMetadata.Identity, files));
@@ -46,6 +47,13 @@ internal static class UpdateTestData
     public static (byte[] Bytes, UpdateRelease Release) Package(string version = "0.1.0-rc.2", bool nested = false)
     {
         var root = DirectoryPath(); WriteInstallation(root, version, true, nested: nested);
+        if (nested)
+        {
+            var asset = Path.Combine(root, "app", "assets", "홈", "버튼", "임무.png");
+            Directory.CreateDirectory(Path.GetDirectoryName(asset)!);
+            File.Copy(Path.Combine(AppContext.BaseDirectory, "assets", "홈", "버튼", "임무.png"), asset);
+            WriteManifest(root);
+        }
         var name = $"NyangShinobi-v{version}-win-x64.zip";
         using var memory = new MemoryStream();
         using (var zip = new ZipArchive(memory, ZipArchiveMode.Create, true))

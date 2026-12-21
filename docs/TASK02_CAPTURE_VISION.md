@@ -10,7 +10,7 @@
 - `AdbScreenCapture`는 `exec-out screencap -p`의 stdout을 바이너리로 수신합니다. 같은 client의 캡처는 직렬화하며, 프레임 ID·수신 시각·실제 해상도·stride·BGRA32 버퍼를 반환합니다. PNG 디코딩은 `IImageFrameDecoder`를 통해 Vision 프로젝트가 수행합니다.
 - `AdbInputController`는 같은 장치의 정상 캡처로 확인한 해상도로 정규화 탭/스와이프 좌표를 변환합니다. 경계 좌표는 마지막 픽셀에 제한합니다. `shell input tap/swipe` 전송 완료는 `Pending`이며 화면 반영 성공이 아닙니다. 장치 준비 상태를 입력 직전 다시 확인합니다. 회전/해상도 변경 후에는 먼저 새 캡처가 필요합니다.
 - `AdbProcessRunner`는 `ArgumentList`, `UseShellExecute=false`, 숨김 CLI 프로세스를 사용합니다. stdout/stderr를 동시에 제한된 버퍼로 읽고, 비정상 종료·취소·타임아웃을 전달합니다. 실패 시 **자신이 시작한 CLI 프로세스만** 종료·회수합니다. ADB 서버/게임/앱플레이어를 종료·재시작하지 않습니다.
-- `TemplateRepository`는 최초 로딩 시 manifest의 포함 에셋 크기와 SHA-256을 검사하고 카탈로그의 미등록 경로·중복 경로·assets 밖 경로를 거절합니다. 현재 원본 중 **79개 템플릿**을 캐시합니다. reference/excluded 및 전체 화면 참조는 일반 템플릿 매칭 대상에서 제외합니다. 그 자료 자체는 삭제하지 않습니다.
+- `TemplateRepository`는 최초 로딩 시 manifest의 포함 에셋 크기와 SHA-256을 검사하고 카탈로그의 미등록 경로·중복 경로·assets 밖 경로를 거절합니다. manifest에서 매칭을 허용한 템플릿을 캐시합니다. reference/excluded 및 전체 화면 참조는 일반 템플릿 매칭 대상에서 제외합니다. 그 자료 자체는 삭제하지 않습니다.
 - `OpenCvVisionEngine`은 명시한 화면/템플릿만 검색합니다. 정규화 ROI를 실제 픽셀 영역으로 변환하고 기준 해상도 480×1320에 맞춰 템플릿 크기를 조정한 뒤 정규화 상관계수 매칭을 수행합니다. 일치율, 정규화 중심, 같은 frameId의 증거와 `Detected / Uncertain / NotFound`를 반환합니다. 이 결과는 **개별 화면 요소의 매칭**이며 임무 성공/거울 완료의 복합 판정이 아닙니다.
 - 같은 `ImageFrame`/요청의 검출 결과와 BGR 변환을 재사용합니다. frameId가 같아도 다른 프레임 객체이면 픽셀 캐시를 새로 만듭니다. `ranked_skill` 등 같은 screenId의 여러 원본은 고유한 `TemplateId`(manifest 상대 경로)를 명시해야 합니다. 모호한 후보를 임의 선택하지 않습니다.
 - 단색 템플릿과 축소 후 단색이 된 템플릿은 완벽한 일치로 오인하지 않습니다. 일치 기준은 `DetectionRequest.MinimumScore`, 불확실 구간은 `VisionOptions.UncertaintyMargin`으로 지정합니다. 실제 게임 임계값은 이 작업에서 확정하지 않았습니다.
@@ -111,7 +111,7 @@ TRX는 Git에서 제외되는 `TestResults/Task02/`에 있습니다. 기존 `VST
 
 1. MuMu/BlueStacks별 사용자가 준비한 ADB 경로·버전, 실제 serial과 `device` 상태, `exec-out screencap -p` 지원과 타임아웃 반응을 확인합니다. 현재 테스트는 가짜 ADB 및 가짜 CLI만 사용했습니다.
 2. 홈/임무 진입의 실제 캡처 fixture를 확보하고 정답 화면·오검출·불확실 사례에 대한 ROI/일치율·해상도 스케일 프로필을 검증해야 해당 입력을 활성화할 수 있습니다. 일반 템플릿 한 장의 일치가 게임 결과 확정은 아닙니다.
-3. 회전/해상도 변경 후 새 캡처로 입력 좌표를 검증합니다. 전체 화면 참조 3개는 별도 검증된 템플릿 crop 프로필이 필요하며 일반 매칭에서 차단된 상태입니다.
+3. 회전/해상도 변경 후 새 캡처로 입력 좌표를 검증합니다. 전체 화면 참조는 별도 검증된 템플릿 crop 프로필이 필요하며 일반 매칭에서 차단된 상태입니다.
 4. 캡처/분석 지연의 평균·최악값, native 취소 반응, 연속 실행 메모리·CPU·게임 FPS·정확도를 측정해야 합니다. RAW는 이 비교 전 기본 방식으로 바꾸지 않습니다.
 5. Task 03 구현 시 명시적 serial, 활성 장치 scope, 공통 취소 토큰과 종료 대기를 게임 흐름에 연결해야 합니다. 현재 UI는 자동 장치 탐색·캡처·게임 입력을 시작하지 않습니다.
 

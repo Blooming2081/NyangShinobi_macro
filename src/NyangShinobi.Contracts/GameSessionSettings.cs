@@ -31,7 +31,16 @@ public sealed record GameSessionSettings
 public sealed record AdbSettings(string? DeviceSerial, bool AutoRecoveryEnabled);
 public sealed record MissionSettings(string Rank, string CharacterPreset, PresetNumbers AutoPresetNumbers,
     bool NextStage, bool StopAfterClear, bool SwitchToMirrorAfterFailures, int FailureCountThreshold,
-    string OnEnergyEmpty, DoubleRewardSettings DoubleReward);
+    string OnEnergyEmpty, DoubleRewardSettings DoubleReward)
+{
+    public SkillPriorities SkillPriorities { get; init; } = new([], [], []);
+}
+
+public sealed record SkillPriorities(string[] Lower, string[] Upper, string[] Extreme)
+{
+    [System.Text.Json.Serialization.JsonIgnore]
+    public bool IsEmpty => Lower.Length + Upper.Length + Extreme.Length == 0;
+}
 public sealed record PresetNumbers(int Lower, int Upper, int Extreme);
 public sealed record DoubleRewardSettings(bool Enabled, int ReturnTimeoutSeconds);
 public sealed record MirrorSettings(string Attribute, int Character, string RepeatMode, bool WeekdayAuto,
